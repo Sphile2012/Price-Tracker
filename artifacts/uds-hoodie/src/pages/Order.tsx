@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -50,22 +49,25 @@ export default function Order() {
     if (current > 1) form.setValue("quantity", current - 1);
   };
 
+  const labelClass = "text-xs font-bold uppercase tracking-widest text-[#888]";
+  const inputClass = "border-[#c9921a]/30 bg-white text-[#1a1a1a] focus:border-[#c9921a] focus:ring-[#c9921a]/20";
+
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-white text-[#1a1a1a]">
       <Navbar />
-      
+
       <main className="container mx-auto px-4 py-12 md:py-24">
         <div className="mb-12">
-          <div className="font-mono text-sm font-medium tracking-widest text-[#f5a623]/70">
+          <div className="font-mono text-sm font-semibold tracking-widest text-[#c9921a]">
             // ORDER
           </div>
           <h1 className="mt-4 text-5xl font-black tracking-tight md:text-6xl">
-            Get Yours <span className="text-[#f5a623]">Now</span>
+            Get Yours <span className="text-[#c9921a]">Now</span>
           </h1>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <div className="rounded-2xl border border-[#f5a623]/20 bg-[#111] p-6 sm:p-10">
+          <div className="rounded-2xl border-2 border-[#c9921a]/25 bg-[#fdf6e3] p-6 sm:p-10">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -74,9 +76,9 @@ export default function Order() {
                     name="fullName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Full Name *</FormLabel>
+                        <FormLabel className={labelClass}>Full Name *</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" className="border-white/10 bg-black text-white" {...field} />
+                          <Input placeholder="John Doe" className={inputClass} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -87,9 +89,9 @@ export default function Order() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Email *</FormLabel>
+                        <FormLabel className={labelClass}>Email *</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="john@example.com" className="border-white/10 bg-black text-white" {...field} />
+                          <Input type="email" placeholder="john@unisa.ac.za" className={inputClass} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -103,9 +105,9 @@ export default function Order() {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Phone</FormLabel>
+                        <FormLabel className={labelClass}>Phone</FormLabel>
                         <FormControl>
-                          <Input type="tel" placeholder="082 000 0000" className="border-white/10 bg-black text-white" {...field} />
+                          <Input type="tel" placeholder="082 000 0000" className={inputClass} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -116,9 +118,9 @@ export default function Order() {
                     name="studentNumber"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Student Number</FormLabel>
+                        <FormLabel className={labelClass}>Student Number</FormLabel>
                         <FormControl>
-                          <Input placeholder="12345678" className="border-white/10 bg-black text-white" {...field} />
+                          <Input placeholder="12345678" className={inputClass} {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -132,14 +134,14 @@ export default function Order() {
                     name="size"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Size *</FormLabel>
+                        <FormLabel className={labelClass}>Size *</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="border-white/10 bg-black text-white">
+                            <SelectTrigger className={inputClass}>
                               <SelectValue placeholder="Select size" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="border-white/10 bg-[#111] text-white">
+                          <SelectContent className="border-[#c9921a]/20 bg-white text-[#1a1a1a]">
                             {["XS", "S", "M", "L", "XL", "2XL", "3XL"].map((s) => (
                               <SelectItem key={s} value={s}>{s}</SelectItem>
                             ))}
@@ -154,12 +156,12 @@ export default function Order() {
                     name="quantity"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Quantity</FormLabel>
+                        <FormLabel className={labelClass}>Quantity</FormLabel>
                         <FormControl>
-                          <div className="flex h-10 w-full items-center justify-between rounded-md border border-white/10 bg-black px-3 py-2">
-                            <button type="button" onClick={decrementQuantity} className="text-xl text-white/60 hover:text-white">-</button>
-                            <span className="text-sm font-medium">{field.value}</span>
-                            <button type="button" onClick={incrementQuantity} className="text-xl text-white/60 hover:text-white">+</button>
+                          <div className="flex h-10 w-full items-center justify-between rounded-md border border-[#c9921a]/30 bg-white px-3 py-2">
+                            <button type="button" onClick={decrementQuantity} className="text-xl font-bold text-[#c9921a] hover:text-[#b8860b]">-</button>
+                            <span className="text-sm font-bold text-[#1a1a1a]">{field.value}</span>
+                            <button type="button" onClick={incrementQuantity} className="text-xl font-bold text-[#c9921a] hover:text-[#b8860b]">+</button>
                           </div>
                         </FormControl>
                         <FormMessage />
@@ -173,16 +175,16 @@ export default function Order() {
                   name="notes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-xs font-bold uppercase tracking-widest text-white/60">Notes (Optional)</FormLabel>
+                      <FormLabel className={labelClass}>Notes (Optional)</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Any special requests..." className="min-h-[100px] border-white/10 bg-black text-white" {...field} />
+                        <Textarea placeholder="Any special requests..." className={`min-h-[100px] ${inputClass}`} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
 
-                <Button type="submit" className="h-14 w-full rounded-full bg-gradient-to-r from-[#c9921a] via-[#f5a623] to-[#ffd700] text-lg font-bold text-black hover:opacity-90">
+                <Button type="submit" className="h-14 w-full rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] text-lg font-bold text-white shadow-lg hover:opacity-90">
                   🛒 Place Order — R370
                 </Button>
               </form>
@@ -193,7 +195,7 @@ export default function Order() {
             <img
               src="/hoodie-real.jpeg"
               alt="UDS Hoodie"
-              className="w-full rounded-2xl border border-white/10 object-contain"
+              className="w-full rounded-2xl border border-[#c9921a]/20 object-contain shadow-lg"
             />
           </div>
         </div>
