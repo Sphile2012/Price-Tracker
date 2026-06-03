@@ -1,5 +1,4 @@
 import { Link, useLocation } from "wouter";
-import uLogo from "@assets/image_1780510982488.png";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -19,7 +18,14 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-            <img src={uLogo} alt="U" className="h-8 w-8 rounded object-cover" />
+            <div className="flex h-8 w-8 items-center justify-center rounded" style={{ background: "#111", border: "1.5px solid #333" }}>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 3 L3 11 Q3 15 9 15 Q15 15 15 11 L15 3" stroke="none" fill="none"/>
+                <rect x="2.5" y="2" width="4" height="10" rx="1" fill="#e8620a"/>
+                <rect x="11.5" y="2" width="4" height="10" rx="1" fill="#1a6fd4"/>
+                <rect x="2.5" y="10" width="13" height="4" rx="1.5" fill="#d42b2b"/>
+              </svg>
+            </div>
             <span className="hidden font-bold tracking-wider text-white sm:inline-block">
               UDS
             </span>
