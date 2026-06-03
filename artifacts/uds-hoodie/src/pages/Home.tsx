@@ -19,9 +19,9 @@ export default function Home() {
                 <span className="text-[#d42b2b]">D</span>
                 <span className="text-[#1a6fd4]">S</span>
               </h1>
-              <div className="flex flex-col">
-                <span className="text-sm font-medium text-white/50">university of south africa</span>
-                <span className="font-bold tracking-[0.2em] text-white">UNISA DEVELOPER SOCIETY</span>
+              <div className="flex flex-col gap-1">
+                <img src="/unisa-logo.png" alt="UNISA" className="h-20 w-auto object-contain self-start" />
+                <span className="font-bold tracking-[0.2em] text-white">DEVELOPER SOCIETY</span>
               </div>
             </div>
 
