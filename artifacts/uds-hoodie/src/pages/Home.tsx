@@ -56,16 +56,11 @@ export default function Home() {
 
           <div className="relative flex items-center justify-center">
             <div className="absolute inset-0 bg-gradient-to-tr from-[#1a6fd4]/20 via-[#d42b2b]/10 to-[#e8620a]/20 blur-3xl" />
-            <div className="relative grid grid-cols-2 gap-4">
+            <div className="relative">
               <img
-                src="/hoodie-front.png"
-                alt="UDS Hoodie Front"
-                className="rounded-2xl border border-white/10 bg-[#111] object-cover drop-shadow-2xl"
-              />
-              <img
-                src="/hoodie-back.png"
-                alt="UDS Hoodie Back"
-                className="mt-12 rounded-2xl border border-white/10 bg-[#111] object-cover drop-shadow-2xl"
+                src="/hoodie-real.jpeg"
+                alt="UDS Hoodie"
+                className="rounded-2xl border border-white/10 object-contain drop-shadow-2xl"
               />
             </div>
           </div>

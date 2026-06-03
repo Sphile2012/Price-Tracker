@@ -18,14 +18,9 @@ export default function Hoodie() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-6">
             <img
-              src="/hoodie-front.png"
-              alt="UDS Hoodie Front"
-              className="w-full rounded-2xl border border-white/10 bg-[#111] object-cover"
-            />
-            <img
-              src="/hoodie-back.png"
-              alt="UDS Hoodie Back"
-              className="w-full rounded-2xl border border-white/10 bg-[#111] object-cover"
+              src="/hoodie-real.jpeg"
+              alt="UDS Hoodie"
+              className="w-full rounded-2xl border border-white/10 object-contain"
             />
           </div>
 
