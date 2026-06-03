@@ -18,13 +18,14 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-            <div className="flex h-8 w-8 items-center justify-center">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="2" width="6" height="17" rx="2" fill="#c0392b"/>
-                <rect x="19" y="2" width="6" height="17" rx="2" fill="#1a4fa0"/>
-                <rect x="3" y="16" width="22" height="6" rx="3" fill="#e8620a"/>
-              </svg>
-            </div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UDS logo">
+              {/* left bar — red */}
+              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#c0392b" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="16 100" strokeDashoffset="0"/>
+              {/* right bar — navy */}
+              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#1a4fa0" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="16 100" strokeDashoffset="-116"/>
+              {/* bottom curve — orange */}
+              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#e8620a" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="84 100" strokeDashoffset="-16"/>
+            </svg>
             <span className="hidden font-bold tracking-wider text-white sm:inline-block">
               UDS
             </span>
