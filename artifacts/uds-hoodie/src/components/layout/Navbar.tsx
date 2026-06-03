@@ -37,8 +37,8 @@ export function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-white ${
-                location === link.href ? "text-white" : "text-white/60"
+              className={`text-sm font-medium transition-colors hover:text-[#f5a623] ${
+                location === link.href ? "text-[#f5a623]" : "text-white/70"
               }`}
             >
               {link.label}
@@ -49,7 +49,7 @@ export function Navbar() {
         <div className="flex items-center">
           <Link
             href="/order"
-            className="rounded-full bg-[#f5a623] px-5 py-2 text-sm font-bold text-black transition-colors hover:bg-[#e0941a]"
+            className="rounded-full bg-gradient-to-r from-[#c9921a] via-[#f5a623] to-[#ffd700] px-5 py-2 text-sm font-bold text-black transition-opacity hover:opacity-90"
           >
             Order Now →
           </Link>

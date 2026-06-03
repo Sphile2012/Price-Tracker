@@ -56,7 +56,7 @@ export default function Order() {
       
       <main className="container mx-auto px-4 py-12 md:py-24">
         <div className="mb-12">
-          <div className="font-mono text-sm font-medium tracking-widest text-white/40">
+          <div className="font-mono text-sm font-medium tracking-widest text-[#f5a623]/70">
             // ORDER
           </div>
           <h1 className="mt-4 text-5xl font-black tracking-tight md:text-6xl">
@@ -65,7 +65,7 @@ export default function Order() {
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <div className="rounded-2xl border border-white/10 bg-[#111] p-6 sm:p-10">
+          <div className="rounded-2xl border border-[#f5a623]/20 bg-[#111] p-6 sm:p-10">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -182,7 +182,7 @@ export default function Order() {
                   )}
                 />
 
-                <Button type="submit" className="h-14 w-full rounded-full bg-[#f5a623] text-lg font-bold text-black hover:bg-[#e0941a]">
+                <Button type="submit" className="h-14 w-full rounded-full bg-gradient-to-r from-[#c9921a] via-[#f5a623] to-[#ffd700] text-lg font-bold text-black hover:opacity-90">
                   🛒 Place Order — R370
                 </Button>
               </form>

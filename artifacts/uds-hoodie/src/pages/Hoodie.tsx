@@ -7,7 +7,7 @@ export default function Hoodie() {
       
       <main className="container mx-auto px-4 py-12 md:py-24">
         <div className="mb-12">
-          <div className="font-mono text-sm font-medium tracking-widest text-white/40">
+          <div className="font-mono text-sm font-medium tracking-widest text-[#f5a623]/70">
             // THE HOODIE
           </div>
           <h1 className="mt-4 text-5xl font-black tracking-tight md:text-6xl lg:text-7xl">
@@ -38,27 +38,27 @@ export default function Hoodie() {
             <div className="text-6xl font-black text-[#f5a623]">R370</div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-[#111] p-6">
-                <div className="mb-2 font-bold text-white">350gsm Cotton</div>
+              <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6">
+                <div className="mb-2 font-bold text-[#f5a623]">350gsm Cotton</div>
                 <div className="text-sm text-white/60">Premium heavyweight fleece</div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#111] p-6">
-                <div className="mb-2 font-bold text-white">Relaxed Fit</div>
+              <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6">
+                <div className="mb-2 font-bold text-[#f5a623]">Relaxed Fit</div>
                 <div className="text-sm text-white/60">Oversized developer style</div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#111] p-6">
-                <div className="mb-2 font-bold text-white">Full Print</div>
+              <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6">
+                <div className="mb-2 font-bold text-[#f5a623]">Full Print</div>
                 <div className="text-sm text-white/60">Front UDS + back equations</div>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#111] p-6">
-                <div className="mb-2 font-bold text-white">Kangaroo Pocket</div>
+              <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6">
+                <div className="mb-2 font-bold text-[#f5a623]">Kangaroo Pocket</div>
                 <div className="text-sm text-white/60">Deep front pocket</div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#111] p-6 font-mono text-sm">
+            <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6 font-mono text-sm">
               <div className="text-white/40">// BSc_MathsnCS limits</div>
-              <div className="mt-2 text-[#1a6fd4]">
+              <div className="mt-2 text-[#ffd700]">
                 lim (x → ∞)
               </div>
               <div className="text-white">
