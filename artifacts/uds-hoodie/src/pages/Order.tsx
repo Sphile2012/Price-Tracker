@@ -49,25 +49,25 @@ export default function Order() {
     if (current > 1) form.setValue("quantity", current - 1);
   };
 
-  const labelClass = "text-xs font-bold uppercase tracking-widest text-[#888]";
-  const inputClass = "border-[#c9921a]/30 bg-white text-[#1a1a1a] focus:border-[#c9921a] focus:ring-[#c9921a]/20";
+  const labelClass = "text-xs font-bold uppercase tracking-widest text-white/60";
+  const inputClass = "border-white/10 bg-black text-white placeholder:text-white/30 focus:border-[#f5a623]/50";
 
   return (
-    <div className="min-h-screen bg-white text-[#1a1a1a]">
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
       <Navbar />
 
       <main className="container mx-auto px-4 py-12 md:py-24">
         <div className="mb-12">
-          <div className="font-mono text-sm font-semibold tracking-widest text-[#c9921a]">
+          <div className="font-mono text-sm font-semibold tracking-widest text-[#f5a623]/70">
             // ORDER
           </div>
           <h1 className="mt-4 text-5xl font-black tracking-tight md:text-6xl">
-            Get Yours <span className="text-[#c9921a]">Now</span>
+            Get Yours <span className="text-[#f5a623]">Now</span>
           </h1>
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <div className="rounded-2xl border-2 border-[#c9921a]/25 bg-[#fdf6e3] p-6 sm:p-10">
+          <div className="rounded-2xl border border-[#f5a623]/20 bg-[#111] p-6 sm:p-10">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -141,7 +141,7 @@ export default function Order() {
                               <SelectValue placeholder="Select size" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="border-[#c9921a]/20 bg-white text-[#1a1a1a]">
+                          <SelectContent className="border-white/10 bg-[#111] text-white">
                             {["XS", "S", "M", "L", "XL", "2XL", "3XL"].map((s) => (
                               <SelectItem key={s} value={s}>{s}</SelectItem>
                             ))}
@@ -158,10 +158,10 @@ export default function Order() {
                       <FormItem>
                         <FormLabel className={labelClass}>Quantity</FormLabel>
                         <FormControl>
-                          <div className="flex h-10 w-full items-center justify-between rounded-md border border-[#c9921a]/30 bg-white px-3 py-2">
-                            <button type="button" onClick={decrementQuantity} className="text-xl font-bold text-[#c9921a] hover:text-[#b8860b]">-</button>
-                            <span className="text-sm font-bold text-[#1a1a1a]">{field.value}</span>
-                            <button type="button" onClick={incrementQuantity} className="text-xl font-bold text-[#c9921a] hover:text-[#b8860b]">+</button>
+                          <div className="flex h-10 w-full items-center justify-between rounded-md border border-white/10 bg-black px-3 py-2">
+                            <button type="button" onClick={decrementQuantity} className="text-xl font-bold text-[#f5a623] hover:text-[#ffd700]">-</button>
+                            <span className="text-sm font-bold text-white">{field.value}</span>
+                            <button type="button" onClick={incrementQuantity} className="text-xl font-bold text-[#f5a623] hover:text-[#ffd700]">+</button>
                           </div>
                         </FormControl>
                         <FormMessage />
@@ -184,7 +184,7 @@ export default function Order() {
                   )}
                 />
 
-                <Button type="submit" className="h-14 w-full rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] text-lg font-bold text-white shadow-lg hover:opacity-90">
+                <Button type="submit" className="h-14 w-full rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] text-lg font-bold text-black hover:opacity-90">
                   🛒 Place Order — R370
                 </Button>
               </form>
@@ -195,7 +195,7 @@ export default function Order() {
             <img
               src="/hoodie-real.jpeg"
               alt="UDS Hoodie"
-              className="w-full rounded-2xl border border-[#c9921a]/20 object-contain shadow-lg"
+              className="w-full rounded-2xl border border-white/10 object-contain"
             />
           </div>
         </div>
