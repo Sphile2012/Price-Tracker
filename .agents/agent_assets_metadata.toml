@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "T8_XtzAJYWmjsKoIr-eFv"
+uri = "file://artifacts/uds-hoodie/public/hoodie-front.png"
+type = "image"
+title = "Hoodie front view"
+
+[[generated]]
+id = "l1ThlwqastEl8zdwwGItG"
+uri = "file://artifacts/uds-hoodie/public/hoodie-back.png"
+type = "image"
+title = "Hoodie back view"
