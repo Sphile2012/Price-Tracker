@@ -18,14 +18,7 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UDS logo">
-              {/* left bar — red */}
-              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#c0392b" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="16 100" strokeDashoffset="0"/>
-              {/* right bar — navy */}
-              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#1a4fa0" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="16 100" strokeDashoffset="-116"/>
-              {/* bottom curve — orange */}
-              <path d="M6 4 L6 20 Q6 30 18 30 Q30 30 30 20 L30 4" stroke="#e8620a" strokeWidth="5.5" strokeLinecap="round" fill="none" strokeDasharray="84 100" strokeDashoffset="-16"/>
-            </svg>
+            <img src="/u-icon.png" alt="UDS U logo" className="h-9 w-9 rounded object-contain" />
             <span className="hidden font-bold tracking-wider text-white sm:inline-block">
               UDS
             </span>
