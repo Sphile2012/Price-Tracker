@@ -19,9 +19,9 @@ export default function Home() {
           <div className="flex flex-col space-y-8">
 
             {/* Badge */}
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#f5a623]">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
-              2026 Hoodie Drop
+              Limited Edition 2026
             </div>
 
             {/* Title */}
@@ -37,18 +37,27 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Description */}
-            <div className="rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 space-y-3 shadow-xl">
-              <p className="text-white/80 text-base leading-relaxed">
-                The official <span className="font-bold text-white">UNISA Developer Society</span> hoodie — made by students, for students.
-              </p>
-              <p className="text-white/50 text-sm leading-relaxed">
-                Whether you're debugging at 2am or heading to campus, this is the hoodie you'll reach for every time. Heavyweight 350gsm fleece, relaxed fit, and the UDS branding you'll actually be proud to wear.
-              </p>
-              <div className="pt-1 flex flex-wrap gap-2">
-                {["Black hoodie", "Screen printed", "Sizes XS – 3XL", "R370 flat"].map(tag => (
-                  <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-white/60">{tag}</span>
-                ))}
+            {/* Code snippet */}
+            <div className="relative rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 font-mono text-sm leading-7 shadow-xl">
+              <div className="absolute top-4 right-4 flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
+              </div>
+              <div className="text-white/30 text-xs mb-2">// developer_hoodie.ts — 2026</div>
+              <div>
+                <span className="text-[#d4a017]">const</span>{" "}
+                <span className="text-white">hoodie</span>{" "}
+                <span className="text-white/50">=</span>{" "}
+                <span className="text-[#ffd700]">"UNISA"</span>;
+              </div>
+              <div className="mt-1 text-white/70">
+                <span className="text-[#f5a623]">{"{"}</span>{" "}
+                code. solve. innovate. repeat.{" "}
+                <span className="text-[#f5a623]">{"}"}</span>
+              </div>
+              <div className="mt-1 text-[#c9921a]">
+                <span className="text-white/30">{"// "}</span>∫₀^∞ (Learn · Build · Innovate) dt = ∞
               </div>
             </div>
 

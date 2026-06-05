@@ -75,9 +75,10 @@ export default function Hoodie() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#111] p-5 space-y-1">
-              <p className="text-white/70 text-sm leading-relaxed">Designed for UNISA CS students who actually wear what they believe in. The back features the UDS equations print — a nod to the BSc Maths & CS degree.</p>
-              <p className="text-white/40 text-xs">Limited run — order before stock runs out.</p>
+            <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6 font-mono text-sm">
+              <div className="text-white/40">// BSc_MathsnCS limits</div>
+              <div className="mt-2 text-[#ffd700]">lim (x → ∞)</div>
+              <div className="text-white">f(code) = success</div>
             </div>
 
             <Link
