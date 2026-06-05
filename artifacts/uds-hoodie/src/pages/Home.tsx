@@ -32,7 +32,7 @@ export default function Home() {
                 <span className="text-[#1a6fd4]">S</span>
               </h1>
               <div className="mt-2 flex flex-col gap-1.5">
-                <img src="/unisa-logo.png" alt="UNISA" className="h-[4.5rem] w-auto object-contain self-start" />
+                <img src="/unisa-logo.png" alt="UNISA" className="h-32 w-auto object-contain self-start drop-shadow-lg" />
                 <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
               </div>
             </div>
