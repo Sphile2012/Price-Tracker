@@ -44,6 +44,37 @@ export default function Hoodie() {
 
             <div className="text-6xl font-black text-[#f5a623]">R370</div>
 
+            {/* Materials */}
+            <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6 space-y-4">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#f5a623]/70">Materials &amp; Composition</div>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Fabric</div>
+                  <div className="font-semibold text-white">100% Cotton Fleece</div>
+                </div>
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Weight</div>
+                  <div className="font-semibold text-white">350 gsm</div>
+                </div>
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Colour</div>
+                  <div className="font-semibold text-white">Jet Black</div>
+                </div>
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Fit</div>
+                  <div className="font-semibold text-white">Relaxed / Oversized</div>
+                </div>
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Print</div>
+                  <div className="font-semibold text-white">Screen Print — Front &amp; Back</div>
+                </div>
+                <div>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mb-1">Pocket</div>
+                  <div className="font-semibold text-white">Kangaroo (Front)</div>
+                </div>
+              </div>
+            </div>
+
             <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6 font-mono text-sm">
               <div className="text-white/40">// BSc_MathsnCS limits</div>
               <div className="mt-2 text-[#ffd700]">lim (x → ∞)</div>
