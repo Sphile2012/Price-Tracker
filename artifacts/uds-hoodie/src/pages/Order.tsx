@@ -15,6 +15,7 @@ const formSchema = z.object({
   studentNumber: z.string().min(1, "Student number is required"),
   size: z.string().min(1, "Size is required"),
   quantity: z.number().min(1).max(10),
+  pexieCode: z.string().min(1, "Pexie code is required"),
   notes: z.string().optional(),
 });
 
@@ -30,6 +31,7 @@ export default function Order() {
       studentNumber: "",
       size: "",
       quantity: 1,
+      pexieCode: "",
       notes: "",
     },
   });
@@ -169,6 +171,21 @@ export default function Order() {
                     )}
                   />
                 </div>
+
+                <FormField
+                  control={form.control}
+                  name="pexieCode"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>Pexie Code *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your Pexie payment code" className={inputClass} {...field} />
+                      </FormControl>
+                      <p className="text-xs text-white/40">You will receive a Pexie code after payment — enter it here to confirm your order.</p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 <FormField
                   control={form.control}
