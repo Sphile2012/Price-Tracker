@@ -3,84 +3,121 @@ import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-[#0a0a0a] text-white overflow-hidden">
       <Navbar />
 
-      <main className="container mx-auto px-4 py-12 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-8 xl:gap-16">
-          <div className="flex flex-col justify-center space-y-8">
+      {/* Ambient background blobs */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-[#f5a623]/5 blur-[120px]" />
+        <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#c9921a]/5 blur-[120px]" />
+      </div>
+
+      <main className="relative container mx-auto px-4 py-14 md:py-24">
+
+        {/* Hero */}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-20 items-center">
+          <div className="flex flex-col space-y-8">
+
+            {/* Badge */}
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
+              Limited Edition 2026
+            </div>
+
+            {/* Title */}
             <div>
-              <div className="mb-6 inline-flex items-center rounded-full border border-[#f5a623]/40 bg-[#f5a623]/10 px-3 py-1 font-mono text-xs font-medium uppercase tracking-wider text-[#f5a623]">
-                &lt; LIMITED EDITION 2026 /&gt;
-              </div>
-              <h1 className="mb-2 text-7xl font-black leading-none tracking-tighter md:text-8xl lg:text-9xl">
+              <h1 className="text-[clamp(5rem,14vw,9rem)] font-black leading-none tracking-tighter">
                 <span className="text-[#e8620a]">U</span>
                 <span className="text-[#d42b2b]">D</span>
                 <span className="text-[#1a6fd4]">S</span>
               </h1>
-              <div className="flex flex-col gap-1">
-                <img src="/unisa-logo.png" alt="UNISA" className="h-20 w-auto object-contain self-start" />
-                <span className="font-bold tracking-[0.2em] text-white">DEVELOPER SOCIETY</span>
+              <div className="mt-2 flex flex-col gap-1.5">
+                <img src="/unisa-logo.png" alt="UNISA" className="h-[4.5rem] w-auto object-contain self-start" />
+                <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#f5a623]/20 bg-[#111] p-6 font-mono text-sm leading-relaxed md:text-base">
-              <div className="text-white/40">// developer hoodie 2026</div>
-              <div className="mt-1">
-                <span className="text-[#d4a017]">return</span>{" "}
+            {/* Code snippet */}
+            <div className="relative rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 font-mono text-sm leading-7 shadow-xl">
+              <div className="absolute top-4 right-4 flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
+                <span className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
+              </div>
+              <div className="text-white/30 text-xs mb-2">// developer_hoodie.ts — 2026</div>
+              <div>
+                <span className="text-[#d4a017]">const</span>{" "}
+                <span className="text-white">hoodie</span>{" "}
+                <span className="text-white/50">=</span>{" "}
                 <span className="text-[#ffd700]">"UNISA"</span>;
               </div>
-              <div className="mt-2 text-white/80">
-                <span className="text-[#f5a623]">{"{"}</span> code. solve. innovate. repeat.{" "}
+              <div className="mt-1 text-white/70">
+                <span className="text-[#f5a623]">{"{"}</span>{" "}
+                code. solve. innovate. repeat.{" "}
                 <span className="text-[#f5a623]">{"}"}</span>
               </div>
-              <div className="mt-2 text-[#c9921a]">
-                ∫₀^∞ (Learn · Build · Innovate) dt = ∞
+              <div className="mt-1 text-[#c9921a]">
+                <span className="text-white/30">{"// "}</span>∫₀^∞ (Learn · Build · Innovate) dt = ∞
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row">
+            {/* CTAs */}
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/order"
-                className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-8 text-lg font-bold text-black transition-opacity hover:opacity-90"
+                className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-8 text-base font-black text-black shadow-lg shadow-[#f5a623]/20 transition-all hover:shadow-[#f5a623]/40 hover:scale-[1.02]"
               >
                 🛒 Order Now — R370
               </Link>
               <Link
                 to="/hoodie"
-                className="inline-flex h-14 items-center justify-center rounded-full border border-[#f5a623]/40 bg-transparent px-8 text-lg font-bold text-[#f5a623] transition-colors hover:bg-[#f5a623]/10"
+                className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[#f5a623]/30 bg-white/5 px-8 text-base font-bold text-[#f5a623] backdrop-blur-sm transition-all hover:bg-[#f5a623]/10 hover:border-[#f5a623]/60"
               >
-                View Details
+                View Details →
               </Link>
             </div>
           </div>
 
+          {/* Product image */}
           <div className="relative flex items-center justify-center">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#c9921a]/20 via-[#f5a623]/10 to-[#ffd700]/20 blur-3xl" />
-            <div className="relative">
+            <div className="absolute inset-0 bg-radial-gradient rounded-full bg-gradient-to-tr from-[#c9921a]/25 via-[#f5a623]/10 to-transparent blur-[80px]" />
+            <div className="relative w-full max-w-lg">
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#f5a623]/10 to-transparent" />
               <img
                 src="/hoodie-real.jpeg"
                 alt="UDS Hoodie"
-                className="rounded-2xl border border-white/10 object-contain drop-shadow-2xl"
+                className="relative w-full rounded-3xl border border-white/10 object-contain shadow-2xl shadow-black/60"
               />
+              {/* Price badge */}
+              <div className="absolute -bottom-4 -right-4 flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#b8860b] via-[#f5a623] to-[#ffd700] text-black shadow-xl">
+                <span className="text-[10px] font-bold uppercase leading-none">ONLY</span>
+                <span className="text-xl font-black leading-tight">R370</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-24 grid grid-cols-1 gap-0 overflow-hidden rounded-2xl border border-[#f5a623]/20 bg-[#111] md:grid-cols-3">
-          <div className="flex flex-col items-center justify-center space-y-1 p-8 text-center md:items-start md:text-left">
-            <span className="text-3xl font-black text-[#f5a623]">R370</span>
-            <span className="text-sm font-semibold uppercase tracking-wider text-white/50">per hoodie</span>
-          </div>
-          <div className="flex flex-col items-center justify-center space-y-1 border-y border-[#f5a623]/20 p-8 text-center md:border-x md:border-y-0 md:items-start md:text-left">
-            <span className="text-3xl font-black text-white">XS-3XL</span>
-            <span className="text-sm font-semibold uppercase tracking-wider text-white/50">all sizes</span>
-          </div>
-          <div className="flex flex-col items-center justify-center space-y-1 p-8 text-center md:items-start md:text-left">
-            <span className="text-3xl font-black text-white">350gsm</span>
-            <span className="text-sm font-semibold uppercase tracking-wider text-white/50">cotton fleece</span>
+        {/* Stats bar */}
+        <div className="mt-20 md:mt-28">
+          <div className="relative overflow-hidden rounded-2xl border border-[#f5a623]/20 bg-gradient-to-r from-[#111] via-[#161616] to-[#111]">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f5a623]/40 to-transparent" />
+            <div className="grid grid-cols-1 divide-y divide-[#f5a623]/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {[
+                { value: "R370", label: "Per Hoodie", sub: "All-in, no hidden costs", gold: true },
+                { value: "XS–3XL", label: "All Sizes", sub: "7 sizes available", gold: false },
+                { value: "350gsm", label: "Cotton Fleece", sub: "Premium heavyweight fabric", gold: false },
+              ].map(({ value, label, sub, gold }) => (
+                <div key={label} className="flex flex-col gap-1 px-8 py-7">
+                  <span className={`text-4xl font-black ${gold ? "text-[#f5a623]" : "text-white"}`}>{value}</span>
+                  <span className="text-sm font-bold text-white">{label}</span>
+                  <span className="text-xs text-white/40">{sub}</span>
+                </div>
+              ))}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f5a623]/20 to-transparent" />
           </div>
         </div>
+
       </main>
     </div>
   );
