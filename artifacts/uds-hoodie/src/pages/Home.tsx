@@ -31,8 +31,14 @@ export default function Home() {
                 <span className="text-[#d42b2b]">D</span>
                 <span className="text-[#1a6fd4]">S</span>
               </h1>
-              <div className="mt-2 flex flex-col gap-1.5">
-                <img src="/unisa-logo.png" alt="UNISA" className="h-32 w-auto object-contain self-start drop-shadow-lg" />
+              <div className="mt-2 flex flex-col gap-2">
+                <div className="flex items-center gap-3">
+                  <img src="/unisa-logo.png" alt="UNISA" className="h-14 w-auto object-contain drop-shadow-lg" />
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
+                    <span className="text-2xl font-black tracking-wider text-white">UNISA</span>
+                  </div>
+                </div>
                 <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
               </div>
             </div>
