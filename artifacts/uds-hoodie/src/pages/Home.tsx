@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 
 export default function Home() {
@@ -41,13 +41,13 @@ export default function Home() {
 
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
-                href="/order"
+                to="/order"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-8 text-lg font-bold text-black transition-opacity hover:opacity-90"
               >
                 🛒 Order Now — R370
               </Link>
               <Link
-                href="/hoodie"
+                to="/hoodie"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-[#f5a623]/40 bg-transparent px-8 text-lg font-bold text-[#f5a623] transition-colors hover:bg-[#f5a623]/10"
               >
                 View Details

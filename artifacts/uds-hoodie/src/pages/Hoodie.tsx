@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 
 export default function Hoodie() {
@@ -58,7 +59,7 @@ export default function Hoodie() {
             </div>
 
             <Link
-              href="/order"
+              to="/order"
               className="inline-flex h-14 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] text-lg font-bold text-black transition-opacity hover:opacity-90"
             >
               🛒 Order Now — R370
