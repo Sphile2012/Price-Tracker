@@ -6,7 +6,6 @@ export function Navbar() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/hoodie", label: "Hoodie" },
-    { href: "#", label: "Sizes" },
     { href: "/order", label: "Order" },
     { href: "#", label: "FAQ" },
     { href: "#", label: "Committee" },

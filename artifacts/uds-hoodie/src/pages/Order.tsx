@@ -172,6 +172,40 @@ export default function Order() {
                   />
                 </div>
 
+                {/* Size guide */}
+                <div className="rounded-xl border border-[#f5a623]/20 bg-black/40 p-4">
+                  <div className="text-xs font-bold uppercase tracking-widest text-[#f5a623]/70 mb-3">Size Guide (cm)</div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="text-white/40 uppercase tracking-wider">
+                          <th className="pb-2 text-left font-semibold">Size</th>
+                          <th className="pb-2 text-left font-semibold">Chest</th>
+                          <th className="pb-2 text-left font-semibold">Length</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5">
+                        {[
+                          { size: "XS", chest: "86–91", length: "66" },
+                          { size: "S",  chest: "91–97", length: "68" },
+                          { size: "M",  chest: "97–102", length: "71" },
+                          { size: "L",  chest: "107–112", length: "74" },
+                          { size: "XL", chest: "112–117", length: "76" },
+                          { size: "2XL", chest: "122–127", length: "79" },
+                          { size: "3XL", chest: "132–137", length: "81" },
+                        ].map((row) => (
+                          <tr key={row.size}>
+                            <td className="py-1.5 font-bold text-[#f5a623]">{row.size}</td>
+                            <td className="py-1.5 text-white/70">{row.chest}</td>
+                            <td className="py-1.5 text-white/70">{row.length}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="mt-2 text-white/30 text-xs">Relaxed/oversized fit — size down for a slimmer look.</p>
+                </div>
+
                 <FormField
                   control={form.control}
                   name="pexieCode"
