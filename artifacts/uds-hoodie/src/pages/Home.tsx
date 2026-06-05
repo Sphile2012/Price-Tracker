@@ -35,7 +35,7 @@ export default function Home() {
                 <div className="flex items-center gap-3">
                   <img src="/unisa-logo.png" alt="UNISA" className="h-20 w-auto object-contain drop-shadow-lg" />
                   <div className="flex flex-col leading-tight">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
+                    <span className="text-sm font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
                     <span className="text-3xl font-black tracking-wider text-white">UNISA</span>
                   </div>
                 </div>
