@@ -14,7 +14,7 @@ const formSchema = z.object({
   phone: z.string().min(10, "Phone number is required"),
   studentNumber: z.string().min(1, "Student number is required"),
   size: z.string().min(1, "Size is required"),
-  quantity: z.number().min(1).max(10),
+  quantity: z.number().min(1),
   pexieCode: z.string().min(1, "Pexie code is required"),
   notes: z.string().optional(),
 });
@@ -43,7 +43,7 @@ export default function Order() {
 
   const incrementQuantity = () => {
     const current = form.getValues("quantity");
-    if (current < 10) form.setValue("quantity", current + 1);
+    form.setValue("quantity", current + 1);
   };
 
   const decrementQuantity = () => {
