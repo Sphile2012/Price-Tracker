@@ -39,10 +39,10 @@ export default function Hoodie() {
                 <span className="text-[#1a6fd4]">S</span>
               </div>
               <div className="flex items-center gap-3 mt-1">
-                <img src="/unisa-logo.png" alt="UNISA" className="h-14 w-auto object-contain drop-shadow-lg" />
+                <img src="/unisa-logo.png" alt="UNISA" className="h-20 w-auto object-contain drop-shadow-lg" />
                 <div className="flex flex-col leading-tight">
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
-                  <span className="text-2xl font-black tracking-wider text-white">UNISA</span>
+                  <span className="text-xs font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
+                  <span className="text-3xl font-black tracking-wider text-white">UNISA</span>
                 </div>
               </div>
               <div className="mt-2 font-bold tracking-wider text-white">DEVELOPER HOODIE 2026</div>
