@@ -6,6 +6,9 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Hoodie from "@/pages/Hoodie";
 import Order from "@/pages/Order";
+import FAQ from "@/pages/FAQ";
+import Committee from "@/pages/Committee";
+import Contact from "@/pages/Contact";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +21,9 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/hoodie" element={<Hoodie />} />
             <Route path="/order" element={<Order />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/committee" element={<Committee />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

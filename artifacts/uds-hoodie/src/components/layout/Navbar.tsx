@@ -7,9 +7,9 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/hoodie", label: "Hoodie" },
     { href: "/order", label: "Order" },
-    { href: "#", label: "FAQ" },
-    { href: "#", label: "Committee" },
-    { href: "#", label: "Contact" },
+    { href: "/faq", label: "FAQ" },
+    { href: "/committee", label: "Committee" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
