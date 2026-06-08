@@ -1,120 +1,190 @@
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 
+const divisions = [
+  {
+    name: "Software Engineering",
+    desc: "Build production-grade systems, contribute to open-source, and ship real products.",
+    icon: "⚙️",
+    color: "#1a6fd4",
+  },
+  {
+    name: "Cybersecurity & Cryptography",
+    desc: "Defend the digital frontier — CTF competitions, ethical hacking, and cryptographic protocols.",
+    icon: "🔐",
+    color: "#d42b2b",
+  },
+  {
+    name: "AI / Machine Learning",
+    desc: "Design intelligent systems, work with real datasets, and explore cutting-edge ML research.",
+    icon: "🧠",
+    color: "#f5a623",
+  },
+  {
+    name: "AWS Student Builder",
+    desc: "Cloud-native engineering on AWS — deploy, scale, and architect serverless solutions.",
+    icon: "☁️",
+    color: "#e8620a",
+  },
+  {
+    name: "Data Science",
+    desc: "Turn raw data into insight — statistics, visualisation, and storytelling with data.",
+    icon: "📊",
+    color: "#1a6fd4",
+  },
+  {
+    name: "Quant Finance & Blockchain",
+    desc: "Where code meets capital — algorithmic trading, DeFi protocols, and financial modelling.",
+    icon: "₿",
+    color: "#f5a623",
+  },
+  {
+    name: "Career Development",
+    desc: "Bridge academia and industry — CVs, interviews, networking, and industry partnerships.",
+    icon: "🎯",
+    color: "#d42b2b",
+  },
+];
+
+const stats = [
+  { value: "200+", label: "Members", sub: "Active UNISA students" },
+  { value: "15+",  label: "Events",  sub: "Workshops, talks & hackathons" },
+  { value: "7",    label: "Divisions", sub: "Specialised tracks" },
+  { value: "3",    label: "Partners",  sub: "Industry collaborators" },
+];
+
+const events = [
+  {
+    date: "Jul 12",
+    title: "Intro to Cloud with AWS",
+    type: "Workshop",
+    division: "AWS Student Builder",
+  },
+  {
+    date: "Jul 26",
+    title: "CTF Challenge Night",
+    type: "Competition",
+    division: "Cybersecurity",
+  },
+  {
+    date: "Aug 09",
+    title: "AI/ML Study Session",
+    type: "Study Group",
+    division: "AI / ML",
+  },
+];
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white overflow-hidden">
       <Navbar />
 
-      {/* Ambient background blobs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-[600px] w-[600px] rounded-full bg-[#f5a623]/5 blur-[120px]" />
         <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#c9921a]/5 blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[800px] w-[800px] rounded-full bg-[#1a6fd4]/3 blur-[160px]" />
       </div>
 
-      <main className="relative container mx-auto px-4 py-14 md:py-24">
+      <main className="relative container mx-auto px-4">
 
-        {/* Hero */}
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-20 items-center">
-          <div className="flex flex-col space-y-8">
-
-            {/* Badge */}
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
-              Limited Edition 2026
-            </div>
-
-            {/* Title */}
-            <div>
-              <h1 className="text-[clamp(5rem,14vw,9rem)] font-black leading-none tracking-tighter">
-                <span className="text-[#e8620a]">U</span>
-                <span className="text-[#d42b2b]">D</span>
-                <span className="text-[#1a6fd4]">S</span>
-              </h1>
-              <div className="mt-2 flex flex-col gap-2">
-                <div className="flex items-center gap-3">
-                  <img src="/unisa-logo.png" alt="UNISA" className="h-28 w-auto object-contain drop-shadow-lg" />
-                  <div className="flex flex-col leading-tight">
-                    <span className="text-sm font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
-                    <span className="text-3xl font-black tracking-wider text-white">UNISA</span>
-                  </div>
-                </div>
-                <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
+        {/* ── Hero ── */}
+        <section className="py-14 md:py-24">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-20 items-center">
+            <div className="flex flex-col space-y-8">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
+                Est. 2026 · UNISA
               </div>
-            </div>
 
-            {/* Code snippet */}
-            <div className="relative rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 font-mono text-sm leading-7 shadow-xl">
-              <div className="absolute top-4 right-4 flex gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
-                <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
-                <span className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
-              </div>
-              <div className="text-white/30 text-xs mb-2">// developer_hoodie.ts — 2026</div>
               <div>
-                <span className="text-[#d4a017]">const</span>{" "}
-                <span className="text-white">hoodie</span>{" "}
-                <span className="text-white/50">=</span>{" "}
-                <span className="text-[#ffd700]">"UNISA"</span>;
+                <h1 className="text-[clamp(5rem,14vw,9rem)] font-black leading-none tracking-tighter">
+                  <span className="text-[#e8620a]">U</span>
+                  <span className="text-[#d42b2b]">D</span>
+                  <span className="text-[#1a6fd4]">S</span>
+                </h1>
+                <div className="mt-2 flex flex-col gap-2">
+                  <div className="flex items-center gap-3">
+                    <img src="/unisa-logo.png" alt="UNISA" className="h-28 w-auto object-contain drop-shadow-lg" />
+                    <div className="flex flex-col leading-tight">
+                      <span className="text-sm font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
+                      <span className="text-3xl font-black tracking-wider text-white">UNISA</span>
+                    </div>
+                  </div>
+                  <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
+                </div>
               </div>
-              <div className="mt-1 text-white/70">
-                <span className="text-[#f5a623]">{"{"}</span>{" "}
-                code. solve. innovate. repeat.{" "}
-                <span className="text-[#f5a623]">{"}"}</span>
+
+              <p className="text-lg text-white/60 leading-relaxed max-w-md">
+                A student-led tech community built for UNISA CS students. Code together, grow together, ship together.
+              </p>
+
+              {/* Code snippet */}
+              <div className="relative rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 font-mono text-sm leading-7 shadow-xl">
+                <div className="absolute top-4 right-4 flex gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-500/60" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/60" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-green-500/60" />
+                </div>
+                <div className="text-white/30 text-xs mb-2">// developer_hoodie.ts — 2026</div>
+                <div>
+                  <span className="text-[#d4a017]">const</span>{" "}
+                  <span className="text-white">hoodie</span>{" "}
+                  <span className="text-white/50">=</span>{" "}
+                  <span className="text-[#ffd700]">"UNISA"</span>;
+                </div>
+                <div className="mt-1 text-white/70">
+                  <span className="text-[#f5a623]">{"{"}</span>{" "}
+                  code. solve. innovate. repeat.{" "}
+                  <span className="text-[#f5a623]">{"}"}</span>
+                </div>
+                <div className="mt-1 text-[#c9921a]">
+                  <span className="text-white/30">{"// "}</span>∫₀^∞ (Learn · Build · Innovate) dt = ∞
+                </div>
               </div>
-              <div className="mt-1 text-[#c9921a]">
-                <span className="text-white/30">{"// "}</span>∫₀^∞ (Learn · Build · Innovate) dt = ∞
+
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link
+                  to="/join"
+                  className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-8 text-base font-black text-black shadow-lg shadow-[#f5a623]/20 transition-all hover:shadow-[#f5a623]/40 hover:scale-[1.02]"
+                >
+                  Join UDS →
+                </Link>
+                <Link
+                  to="/swag"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[#f5a623]/30 bg-white/5 px-8 text-base font-bold text-[#f5a623] backdrop-blur-sm transition-all hover:bg-[#f5a623]/10 hover:border-[#f5a623]/60"
+                >
+                  🛒 Get the Hoodie
+                </Link>
               </div>
             </div>
 
-            {/* CTAs */}
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/order"
-                className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-8 text-base font-black text-black shadow-lg shadow-[#f5a623]/20 transition-all hover:shadow-[#f5a623]/40 hover:scale-[1.02]"
-              >
-                🛒 Order Now — R370
-              </Link>
-              <Link
-                to="/hoodie"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[#f5a623]/30 bg-white/5 px-8 text-base font-bold text-[#f5a623] backdrop-blur-sm transition-all hover:bg-[#f5a623]/10 hover:border-[#f5a623]/60"
-              >
-                View Details →
-              </Link>
+            {/* Hoodie image */}
+            <div className="relative flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#c9921a]/25 via-[#f5a623]/10 to-transparent blur-[80px]" />
+              <div className="relative w-full max-w-lg">
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#f5a623]/10 to-transparent" />
+                <img
+                  src="/hoodie-real.jpeg"
+                  alt="UDS Hoodie"
+                  className="relative w-full rounded-3xl border border-white/10 object-contain shadow-2xl shadow-black/60"
+                />
+                <div className="absolute -bottom-4 -right-4 flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#b8860b] via-[#f5a623] to-[#ffd700] text-black shadow-xl">
+                  <span className="text-[10px] font-bold uppercase leading-none">FROM</span>
+                  <span className="text-xl font-black leading-tight">R330</span>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* Product image */}
-          <div className="relative flex items-center justify-center">
-            <div className="absolute inset-0 bg-radial-gradient rounded-full bg-gradient-to-tr from-[#c9921a]/25 via-[#f5a623]/10 to-transparent blur-[80px]" />
-            <div className="relative w-full max-w-lg">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#f5a623]/10 to-transparent" />
-              <img
-                src="/hoodie-real.jpeg"
-                alt="UDS Hoodie"
-                className="relative w-full rounded-3xl border border-white/10 object-contain shadow-2xl shadow-black/60"
-              />
-              {/* Price badge */}
-              <div className="absolute -bottom-4 -right-4 flex h-20 w-20 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#b8860b] via-[#f5a623] to-[#ffd700] text-black shadow-xl">
-                <span className="text-[10px] font-bold uppercase leading-none">ONLY</span>
-                <span className="text-xl font-black leading-tight">R370</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Stats bar */}
-        <div className="mt-20 md:mt-28">
+        {/* ── Stats ── */}
+        <section className="pb-20">
           <div className="relative overflow-hidden rounded-2xl border border-[#f5a623]/20 bg-gradient-to-r from-[#111] via-[#161616] to-[#111]">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f5a623]/40 to-transparent" />
-            <div className="grid grid-cols-1 divide-y divide-[#f5a623]/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-              {[
-                { value: "R370", label: "Per Hoodie", sub: "All-in, no hidden costs", gold: true },
-                { value: "XS–3XL", label: "All Sizes", sub: "7 sizes available", gold: false },
-                { value: "350gsm", label: "Cotton Fleece", sub: "Premium heavyweight fabric", gold: false },
-              ].map(({ value, label, sub, gold }) => (
+            <div className="grid grid-cols-2 divide-y divide-[#f5a623]/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+              {stats.map(({ value, label, sub }) => (
                 <div key={label} className="flex flex-col gap-1 px-8 py-7">
-                  <span className={`text-4xl font-black ${gold ? "text-[#f5a623]" : "text-white"}`}>{value}</span>
+                  <span className="text-4xl font-black text-[#f5a623]">{value}</span>
                   <span className="text-sm font-bold text-white">{label}</span>
                   <span className="text-xs text-white/40">{sub}</span>
                 </div>
@@ -122,9 +192,152 @@ export default function Home() {
             </div>
             <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f5a623]/20 to-transparent" />
           </div>
-        </div>
+        </section>
+
+        {/* ── Divisions ── */}
+        <section className="pb-24">
+          <div className="mb-12 text-center">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623] mb-6">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
+              Divisions
+            </div>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
+              Find Your <span className="text-[#f5a623]">Track</span>
+            </h2>
+            <p className="text-white/50 text-lg max-w-xl mx-auto">
+              Seven specialised divisions. One community. Pick the track that matches your passion.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {divisions.map((div) => (
+              <div
+                key={div.name}
+                className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-white/20 transition-all duration-300 hover:-translate-y-1"
+              >
+                <div
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: `radial-gradient(circle at top left, ${div.color}10, transparent 60%)` }}
+                />
+                <div className="text-3xl mb-4">{div.icon}</div>
+                <h3 className="font-bold text-white mb-2 leading-snug">{div.name}</h3>
+                <p className="text-white/50 text-sm leading-relaxed">{div.desc}</p>
+                <div
+                  className="mt-4 h-0.5 w-8 rounded-full transition-all duration-300 group-hover:w-16"
+                  style={{ backgroundColor: div.color }}
+                />
+              </div>
+            ))}
+
+            {/* Join CTA card */}
+            <div className="rounded-2xl border border-[#f5a623]/30 bg-gradient-to-br from-[#f5a623]/10 to-transparent p-6 flex flex-col justify-between">
+              <div>
+                <div className="text-3xl mb-4">🚀</div>
+                <h3 className="font-bold text-white mb-2">Ready to join?</h3>
+                <p className="text-white/50 text-sm leading-relaxed">Applications are open for all registered UNISA CS/IT students.</p>
+              </div>
+              <Link
+                to="/join"
+                className="mt-6 inline-block rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-6 py-2.5 text-sm font-bold text-black text-center transition-opacity hover:opacity-90"
+              >
+                Apply Now →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Upcoming Events ── */}
+        <section className="pb-24">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <div className="font-mono text-xs font-semibold tracking-widest text-[#f5a623]/60 mb-2">// UPCOMING</div>
+              <h2 className="text-3xl md:text-4xl font-black tracking-tighter">
+                Events <span className="text-[#f5a623]">&amp; Sessions</span>
+              </h2>
+            </div>
+            <Link to="/events" className="text-sm text-[#f5a623] hover:underline underline-offset-2">
+              View all →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {events.map((ev) => (
+              <div key={ev.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#f5a623]/20 transition-all">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-[#f5a623]/10 border border-[#f5a623]/20 text-center">
+                    <span className="text-[#f5a623] font-black text-xs leading-none">{ev.date.split(" ")[0].toUpperCase()}</span>
+                    <span className="text-white font-black text-lg leading-none">{ev.date.split(" ")[1]}</span>
+                  </div>
+                  <div>
+                    <p className="text-xs text-[#f5a623] font-semibold uppercase tracking-wider">{ev.type}</p>
+                    <p className="text-white/40 text-xs">{ev.division}</p>
+                  </div>
+                </div>
+                <h3 className="font-bold text-white">{ev.title}</h3>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── About strip ── */}
+        <section className="pb-24">
+          <div className="rounded-2xl border border-white/10 bg-[#111] overflow-hidden">
+            <div className="grid md:grid-cols-2">
+              <div className="p-10 md:p-14 flex flex-col justify-center">
+                <div className="font-mono text-xs font-semibold tracking-widest text-[#f5a623]/60 mb-4">// ABOUT UDS</div>
+                <h2 className="text-3xl md:text-4xl font-black tracking-tighter mb-4">
+                  Built by students,<br />for students
+                </h2>
+                <p className="text-white/50 leading-relaxed mb-8">
+                  UDS exists to bridge the gap between self-study and collaborative growth. We run workshops, hackathons, industry panels, and coding sessions — all built around the UNISA academic community.
+                </p>
+                <div className="flex gap-4">
+                  <Link
+                    to="/about"
+                    className="inline-block rounded-full bg-gradient-to-r from-[#b8860b] via-[#f5a623] to-[#ffd700] px-7 py-3 font-bold text-black text-sm transition-opacity hover:opacity-90"
+                  >
+                    Meet the Team →
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center rounded-full border border-white/10 px-7 py-3 font-bold text-white/70 text-sm hover:border-white/20 transition-colors"
+                  >
+                    Contact
+                  </Link>
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-[#f5a623]/5 to-[#1a6fd4]/5 p-10 md:p-14 flex flex-col justify-center gap-6 border-t md:border-t-0 md:border-l border-white/10">
+                {[
+                  { label: "lim (x → ∞) f(code)", result: "= success" },
+                  { label: "∀ student ∈ UNISA", result: "→ welcome" },
+                  { label: "UDS.mission()", result: "= 'grow together'" },
+                ].map(({ label, result }) => (
+                  <div key={label} className="font-mono text-sm">
+                    <span className="text-white/40">{label} </span>
+                    <span className="text-[#f5a623]">{result}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
 
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-8">
+        <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src="/u-icon.png" alt="UDS" className="h-7 w-7 rounded object-contain" />
+            <span className="text-white/40 text-sm">© 2026 UNISA Developer Society</span>
+          </div>
+          <div className="flex gap-6 text-sm text-white/30">
+            <Link to="/about" className="hover:text-white/60 transition-colors">About</Link>
+            <Link to="/faq" className="hover:text-white/60 transition-colors">FAQ</Link>
+            <Link to="/contact" className="hover:text-white/60 transition-colors">Contact</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

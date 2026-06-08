@@ -1,0 +1,80 @@
+---
+tags: [uds, requirements]
+---
+
+# Feature List
+
+> Derived from the design spec PDF and the three HTML mockups (`uds-homepage-2`, `Uds-membership-form`, `uds-swag`). **Mockups are not final** - treat every item as a candidate requirement until ratified.
+
+**Key:** **Phase** is the target release (1 = MVP, then 2, 3). **Source** is where the requirement came from - `mockup`, `spec`, `gap` (missing, must add), `plan`, or `team req`.
+
+## Homepage
+
+| Feature                                                                                                                                  | Source  |           Phase            |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ------- | :------------------------: |
+| Hero with society intro + join CTA                                                                                                       | mockup  |             1              |
+| Divisions section - 7 tracks (Software Eng, CyberSec & Crypto, AI/ML, AWS Student Builder, Data Science, Quant & Blockchain, Career Dev) | mockup  |             1              |
+| Community stats (members, events, projects, partners) - numbers TBC                                                                      | mockup  |             1              |
+| About section + Executive Committee link                                                                                                 | mockup  |             1              |
+| Events listing                                                                                                                           | mockup  | 1 (static) / 3 (DB-driven) |
+| Division detail pages ("Explore Division" links)                                                                                         | mockup  |             3              |
+
+> ⚠️ **Mockup defect (Phase 1 fix):** division card copy is mismatched - the AI/ML card shows career-prep text, the AWS card shows security text, and Career Dev duplicates Quant text. Branding to rewrite.
+
+## About page
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| Society story + mission | mockup | 1 |
+| Governance + Executive Committee profiles | mockup | 1 |
+
+## Membership onboarding
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| Eligibility gate: registered UNISA student yes/no, with polite rejection path | mockup | 1 |
+| Application form: first name, surname, student number, country (SADC list + other), province, degree, year of study | mockup | 1 |
+| Persist applications to DB + confirmation | spec intent | 1 |
+| Membership terms / privacy notice (POPIA) | gap - must add | 1 |
+| Member accounts & login (NextAuth) | stack proposal | 2 |
+
+## Swag / merch sales
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| Member/non-member pricing (R330 / R360 hoodie) with member incentive → link to Become a Member | spec + mockup | 1 |
+| Customer details: name, surname, phone, email, size, PAXI point code | spec | 1 |
+| Size selection incl. surcharges (XL +R20) | mockup | 1 |
+| Delivery as a **separate step before payment** (not bundled into product price) | team req 2026-06-04 | 1 |
+| Package size × delivery type matrix: Standard/Large × Store-to-Store/Store-to-Home | team req 2026-06-04 | 1 |
+| Auto order calculation: items + discounts + delivery (shown as separate line) + fees | spec | 1 |
+| Order persistence + reference number + confirmation | spec intent | 1 |
+| Product catalogue: multiple products, image carousel/auto-rotation, info overlaid on images | spec | 2 |
+| Member-price enforcement via login (not self-declared) | gap | 2 |
+
+## Payments
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| Manual EFT with reference ("we will contact you") | mockup | 1 |
+| Card payments | spec | 2 |
+| Instant EFT | spec | 2 |
+| No cryptocurrency | spec (explicit) | - |
+
+## PAXI integration
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| Hyperlink to paxi.co.za for point lookup | spec (minimum) | 1 |
+| Integrated lookup via PAXI Open API | spec (stretch) | 3 |
+
+## Admin dashboard (Treasury)
+
+| Feature | Source | Phase |
+|---|---|:-:|
+| CSV export of orders (interim) | plan | 1 |
+| Order log book: order no, full name, contact, product, size, date, amount per item, delivery type, total, notes (discounts/extra charges) | spec | 2 |
+| Separate report per product type (e.g. hoodies vs t-shirts) | spec | 2 |
+| Supplier purchase order: grouped by item, quantities by size, totals per product | spec | 2 |
+| Filter by order period or campaign | spec | 2 |
+| Admin auth + roles | implied | 2 |
