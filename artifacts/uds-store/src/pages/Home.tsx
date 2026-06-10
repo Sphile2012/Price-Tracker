@@ -95,7 +95,7 @@ export default function Home() {
             {/* CTAs */}
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/about"
+                href="/join"
                 data-testid="link-join-uds"
                 className="group inline-flex items-center gap-2 font-display font-bold uppercase tracking-widest px-7 py-3.5 text-sm rounded-full"
                 style={{ background: "#D4941A", color: "#000" }}

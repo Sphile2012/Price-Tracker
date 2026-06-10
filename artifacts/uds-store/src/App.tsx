@@ -11,6 +11,7 @@ import Product from "@/pages/Product";
 import Cart from "@/pages/Cart";
 import Checkout from "@/pages/Checkout";
 import OrderSuccess from "@/pages/OrderSuccess";
+import Join from "@/pages/Join";
 import About from "@/pages/About";
 import NotFound from "@/pages/not-found";
 
@@ -26,6 +27,7 @@ function Router() {
           <Route path="/cart" component={Cart} />
           <Route path="/checkout" component={Checkout} />
           <Route path="/order-success" component={OrderSuccess} />
+          <Route path="/join" component={Join} />
           <Route path="/about" component={About} />
           <Route component={NotFound} />
         </Switch>
