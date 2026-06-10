@@ -3,6 +3,7 @@ import { ShoppingCart, Menu, X } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { UDSLogo } from "@/components/UDSLogo";
 
 export function Navbar() {
   const { totalItems } = useCart();
@@ -32,10 +33,8 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link href="/" className="font-display font-bold text-2xl tracking-tighter uppercase flex items-center gap-2">
-            <span className="text-white">UDS</span>
-            <span className="text-uds-red">.</span>
-            <span className="text-uds-blue">DEV</span>
+          <Link href="/" className="flex items-center gap-1.5">
+            <UDSLogo className="text-2xl" />
           </Link>
           
           <nav className="hidden md:flex items-center gap-6 text-sm font-mono uppercase tracking-wider">

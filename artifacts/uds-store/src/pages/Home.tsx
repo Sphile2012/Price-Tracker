@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { UDSLogo } from "@/components/UDSLogo";
 
 export default function Home() {
   return (
@@ -17,9 +18,11 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter leading-none mb-6">
-              Wear <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-uds-red to-uds-gold">Your Code</span>
+            <div className="mb-4">
+              <UDSLogo className="text-5xl md:text-7xl lg:text-8xl leading-none" />
+            </div>
+            <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-none mb-6">
+              Wear Your Code
             </h1>
             <p className="font-mono text-muted-foreground text-lg mb-8 max-w-md">
               The official drop from the Unisa Development Society. Heavyweight cotton, raw algorithms. Strictly for the builders.

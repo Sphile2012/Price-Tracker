@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { UDSLogo } from "@/components/UDSLogo";
 
 export default function About() {
   return (
@@ -13,7 +14,10 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <h1 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-8">About UDS</h1>
+            <div className="mb-6">
+              <UDSLogo className="text-[6rem] md:text-[9rem] leading-none" />
+            </div>
+            <h1 className="font-display text-xl md:text-2xl font-bold uppercase tracking-[0.3em] mb-8 text-muted-foreground">Developer Society</h1>
             <p className="font-mono text-xl text-muted-foreground leading-relaxed">
               We are the Unisa Development Society. The official computing and tech culture collective at the University of South Africa.
             </p>
