@@ -204,11 +204,15 @@ export default function Home() {
                 </h2>
               </div>
 
-              <p className="font-sans text-white/55 leading-relaxed">
-                The chest bears the UDS logo — three letters, three colours, one identity. 
-                Flip it around and you'll find a full C++ selection algorithm pulled straight 
-                from our students' coursework. Heavyweight cotton blend, unisex oversized cut.
-              </p>
+              <pre className="font-mono text-sm text-white/55 leading-7 whitespace-pre">{`/**
+ * The chest bears the UDS logo —
+ * three letters, three colours, one identity.
+ * Flip it around and you'll find a full C++
+ * selection algorithm pulled straight from
+ * our students' coursework.
+ */
+String fabric = "Heavyweight cotton blend";
+String cut    = "Unisex oversized";`}</pre>
 
               {/* spec table */}
               <div className="border border-white/10 divide-y divide-white/8">

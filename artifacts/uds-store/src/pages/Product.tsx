@@ -122,9 +122,15 @@ export default function Product() {
             </div>
 
             <div className="mb-10">
-              <p className="font-sans text-muted-foreground leading-relaxed">
-                {product.description}
-              </p>
+              <pre className="font-mono text-sm text-muted-foreground leading-7 whitespace-pre-wrap">{`/**
+ * Front: UDS logo — three letters,
+ *        three colours, one identity.
+ * Back:  C++ selection algorithm pulled
+ *        straight from students' coursework.
+ */
+String fabric = "Heavyweight cotton blend";
+String cut    = "Unisex oversized";
+boolean limitedRun = true;`}</pre>
             </div>
 
             <div className="mb-10">
