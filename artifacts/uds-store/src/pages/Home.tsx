@@ -65,8 +65,7 @@ export default function Home() {
             </h1>
 
             <p className="font-sans text-white/60 text-lg leading-relaxed mb-10 max-w-md">
-              Official apparel from the Unisa Development Society. Heavyweight cotton. 
-              Real C++ code printed on every hoodie. Made for builders, by builders.
+              <span className="block font-mono text-sm leading-7 text-white/60 whitespace-pre">{`// Official apparel from the\n// Unisa Development Society.\nstd::string material = "Heavyweight cotton";\nbool realCode        = true;\nstd::string madeFor  = "builders";`}</span>
             </p>
 
             <div className="flex flex-wrap gap-4">

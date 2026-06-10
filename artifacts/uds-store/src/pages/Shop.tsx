@@ -17,9 +17,7 @@ export default function Shop() {
       <div className="container mx-auto px-4">
         <header className="mb-16">
           <h1 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tighter mb-4">Shop</h1>
-          <p className="font-mono text-muted-foreground max-w-xl">
-            Official apparel for the Unisa Development Society. High-quality materials, bold aesthetics, actual code.
-          </p>
+          <pre className="font-mono text-sm text-muted-foreground max-w-xl leading-7 whitespace-pre">{`// Official apparel for the Unisa Development Society.\nstd::string material = "Heavyweight cotton";\nbool realCode        = true;\nstd::string madeFor  = "builders";`}</pre>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
