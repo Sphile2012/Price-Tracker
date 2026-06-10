@@ -14,21 +14,29 @@ export default function Product() {
   const [selectedSize, setSelectedSize] = useState<string>("L");
   const [activePhoto, setActivePhoto] = useState(0);
 
+  const BIG_SIZES = ["XL", "XXL"];
+  const BASE_PRICE = 330;
+  const BIG_SIZE_SURCHARGE = 20;
+
   const product = {
     id: "uds-signature-hoodie",
     name: "UDS Signature Hoodie",
-    price: 499,
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     description:
       "Represent the Unisa Development Society. Front features the iconic UDS logo; back is printed with real C++ code — a selection() algorithm challenge from our society's degree programs. Limited run. Heavy cotton blend, oversized fit.",
     image: "/uds-hoodie.jpeg",
   };
 
+  const priceForSize = (size: string) =>
+    BIG_SIZES.includes(size) ? BASE_PRICE + BIG_SIZE_SURCHARGE : BASE_PRICE;
+
+  const currentPrice = priceForSize(selectedSize);
+
   const handleAddToCart = () => {
     addItem({
       id: product.id,
       name: product.name,
-      price: product.price,
+      price: currentPrice,
       size: selectedSize,
       image: product.image,
     });
@@ -101,9 +109,17 @@ export default function Product() {
             <h1 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-2">
               {product.name}
             </h1>
-            <p className="font-mono text-2xl text-uds-gold mb-8">
-              R{product.price.toFixed(2)}
-            </p>
+            <div className="flex items-baseline gap-3 mb-8">
+              <p className="font-mono text-2xl text-uds-gold">
+                R{currentPrice.toFixed(2)}
+              </p>
+              {BIG_SIZES.includes(selectedSize) && (
+                <p className="font-mono text-sm text-muted-foreground">incl. +R20 for {selectedSize}</p>
+              )}
+              {!BIG_SIZES.includes(selectedSize) && (
+                <p className="font-mono text-sm text-muted-foreground">XL/XXL +R20</p>
+              )}
+            </div>
 
             <div className="mb-10">
               <p className="font-sans text-muted-foreground leading-relaxed">
@@ -143,7 +159,7 @@ export default function Product() {
               data-testid="button-add-to-cart"
               className="w-full bg-uds-red text-white font-display uppercase tracking-widest font-bold py-5 hover:bg-white hover:text-black transition-colors"
             >
-              Add to Cart — R{product.price.toFixed(2)}
+              Add to Cart — R{currentPrice.toFixed(2)}
             </button>
 
             <div className="mt-8 pt-8 border-t border-border grid grid-cols-2 gap-6">

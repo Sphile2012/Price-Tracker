@@ -6,7 +6,7 @@ export default function Shop() {
     {
       id: "uds-signature-hoodie",
       name: "UDS Signature Hoodie",
-      price: 499,
+      price: 330,
       image: "/uds-hoodie.jpeg",
       tag: "Drop 1"
     }
@@ -44,7 +44,7 @@ export default function Shop() {
                   )}
                 </div>
                 <h3 className="font-display text-xl font-bold uppercase tracking-wide group-hover:text-uds-red transition-colors">{product.name}</h3>
-                <p className="font-mono text-muted-foreground">R{product.price.toFixed(2)}</p>
+                <p className="font-mono text-muted-foreground">From R{product.price.toFixed(2)} <span className="text-xs opacity-60">(XL/XXL +R20)</span></p>
               </Link>
             </motion.div>
           ))}

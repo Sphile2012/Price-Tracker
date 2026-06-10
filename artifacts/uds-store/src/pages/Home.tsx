@@ -128,7 +128,7 @@ export default function Home() {
               {/* overlay tag */}
               <div className="absolute top-5 right-5 bg-black/80 backdrop-blur-sm border border-white/10 px-4 py-2">
                 <p className="font-mono text-xs text-white/60 uppercase tracking-widest">Drop 01</p>
-                <p className="font-display font-bold text-white text-sm">R499.00</p>
+                <p className="font-display font-bold text-white text-sm">From R330</p>
               </div>
             </motion.div>
           </motion.div>
@@ -204,8 +204,8 @@ export default function Home() {
               <div className="overflow-hidden relative flex items-center justify-center bg-[#111] border border-white/8 h-52 p-6">
                 <div className="text-center">
                   <p className="font-mono text-xs text-white/40 uppercase tracking-widest mb-3">Price</p>
-                  <p className="font-display font-black text-4xl text-white">R499</p>
-                  <p className="font-mono text-xs uppercase tracking-widest mt-2" style={{ color: "#D4941A" }}>Drop 1 · Limited</p>
+                  <p className="font-display font-black text-4xl text-white">R330</p>
+                  <p className="font-mono text-xs uppercase tracking-widest mt-2" style={{ color: "#D4941A" }}>Drop 1 · XL/XXL +R20</p>
                 </div>
               </div>
             </motion.div>
