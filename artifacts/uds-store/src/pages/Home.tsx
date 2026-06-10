@@ -122,21 +122,10 @@ export default function Home() {
             className="relative flex justify-center"
           >
             <div className="relative bg-white/95 rounded-2xl overflow-hidden shadow-2xl w-full max-w-md">
-              {/* front hoodie */}
               <img
                 src="/uds-hoodie.jpeg"
-                alt="UDS Hoodie — Front"
-                className="w-full object-cover object-top"
-                style={{ height: "280px" }}
-              />
-              {/* divider */}
-              <div className="h-px bg-black/8" />
-              {/* back hoodie */}
-              <img
-                src="/uds-hoodie.jpeg"
-                alt="UDS Hoodie — Back"
-                className="w-full object-cover object-bottom"
-                style={{ height: "280px" }}
+                alt="UDS Signature Hoodie — Front &amp; Back"
+                className="w-full h-auto object-contain"
               />
 
               {/* FROM R330 badge */}
