@@ -88,19 +88,6 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* social proof strip */}
-            <div className="flex gap-8 mt-12 pt-8 border-t border-white/10">
-              {[
-                { value: "500+", label: "Members" },
-                { value: "R499", label: "Per Hoodie" },
-                { value: "Drop 1", label: "Limited Run" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <p className="font-display font-black text-2xl text-white">{s.value}</p>
-                  <p className="font-mono text-xs text-white/40 uppercase tracking-widest mt-0.5">{s.label}</p>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* right image */}
@@ -134,27 +121,6 @@ export default function Home() {
           </motion.div>
         </div>
 
-        {/* scrolling marquee */}
-        <div className="absolute bottom-0 left-0 right-0 border-t border-white/10 bg-black/40 backdrop-blur-sm py-3 overflow-hidden z-20">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, ease: "linear", duration: 25 }}
-            className="flex whitespace-nowrap"
-          >
-            {Array(4).fill(null).map((_, i) => (
-              <span key={i} className="flex items-center gap-8 px-8">
-                <span className="font-mono text-xs uppercase tracking-widest text-white/40">UNISA Development Society</span>
-                <span style={{ color: "#D4941A" }} className="font-mono text-xs">◆</span>
-                <span className="font-mono text-xs uppercase tracking-widest text-white/40">Limited Run</span>
-                <span style={{ color: "#B8232A" }} className="font-mono text-xs">◆</span>
-                <span className="font-mono text-xs uppercase tracking-widest text-white/40">Heavyweight Cotton</span>
-                <span style={{ color: "#1E3A78" }} className="font-mono text-xs">◆</span>
-                <span className="font-mono text-xs uppercase tracking-widest text-white/40">{"{ code. solve. innovate. repeat. }"}</span>
-                <span style={{ color: "#D4941A" }} className="font-mono text-xs">◆</span>
-              </span>
-            ))}
-          </motion.div>
-        </div>
       </section>
 
       {/* ── FEATURES STRIP ── */}
