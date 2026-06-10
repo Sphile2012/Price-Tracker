@@ -35,91 +35,122 @@ export default function Home() {
 
       {/* ── HERO ── */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0a0a0a]">
-        {/* background glow blobs */}
+        {/* background glow */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full bg-[#D4941A]/10 blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-[#1E3A78]/15 blur-[100px]" />
+          <div className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-[#D4941A]/12 blur-[140px]" />
         </div>
 
-        <div className="container mx-auto px-6 lg:px-12 z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center pt-24 pb-16">
-          {/* left copy */}
+        <div className="container mx-auto px-6 lg:px-12 z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center pt-24 pb-16">
+
+          {/* ── LEFT ── */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
+            className="flex flex-col gap-6"
           >
             {/* pill badge */}
-            <div className="inline-flex items-center gap-2 border border-white/10 bg-white/5 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4941A] animate-pulse" />
-              <span className="font-mono text-xs text-white/60 uppercase tracking-widest">Est. 2026 · UNISA</span>
+            <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 w-fit" style={{ background: "#D4941A" }}>
+              <span className="font-mono text-xs font-bold text-black uppercase tracking-widest">★ Est. 2026 · UNISA</span>
             </div>
 
-            <div className="mb-5">
+            {/* UDS logo — kept as-is */}
+            <div>
               <UDSLogo size="lg" showIcon />
             </div>
 
-            <h1 className="font-display text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.95] mb-6 text-white">
-              Wear What<br />
-              <span style={{ color: "#D4941A" }}>You</span>{" "}
-              <span style={{ color: "#B8232A" }}>Build</span>
-            </h1>
+            {/* UNISA institution line */}
+            <div className="flex items-center gap-3">
+              <img src="/unisa-logo.png" alt="UNISA" className="h-8 w-auto opacity-80" />
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">University of South Africa</p>
+                <p className="font-display font-bold text-white text-sm uppercase tracking-wider">UNISA</p>
+              </div>
+            </div>
 
-            <p className="font-sans text-white/60 text-lg leading-relaxed mb-10 max-w-md">
-              <span className="block font-mono text-sm leading-7 text-white/60 whitespace-pre">{`// Official apparel from the\n// Unisa Development Society.\nstd::string material = "Heavyweight cotton";\nbool realCode        = true;\nstd::string madeFor  = "builders";`}</span>
+            {/* sub-label */}
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">Developer Society</p>
+
+            {/* description */}
+            <p className="font-sans text-white/70 text-base leading-relaxed max-w-sm">
+              A student-led tech community built for UNISA CS students. Code together, grow together, ship together.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            {/* mini terminal */}
+            <div className="bg-[#111] border border-white/10 overflow-hidden max-w-sm">
+              <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/8 bg-[#0d0d0d]">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#B8232A" }} />
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#D4941A" }} />
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+                <span className="font-mono text-[10px] text-white/25 ml-2">developer_hoodie.ts — 2026</span>
+              </div>
+              <div className="px-5 py-4 font-mono text-xs leading-6">
+                <p className="text-white/30">{"// developer_hoodie.ts - 2026"}</p>
+                <p><span style={{ color: "#D4941A" }}>const</span> <span className="text-white/70">hoodie</span> <span className="text-white/40">=</span> <span style={{ color: "#B8232A" }}>"UNISA"</span><span className="text-white/40">;</span></p>
+                <p className="text-white/40">{"{ code. solve. innovate. repeat. }"}</p>
+                <p className="text-white/25">{"// ∫₀^∞ (Learn · Build · Innovate) dt = ∞"}</p>
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-3">
               <Link
-                href="/shop"
-                data-testid="link-shop-now"
-                className="group inline-flex items-center gap-3 font-display font-bold uppercase tracking-widest px-8 py-4 text-sm"
+                href="/about"
+                data-testid="link-join-uds"
+                className="group inline-flex items-center gap-2 font-display font-bold uppercase tracking-widest px-7 py-3.5 text-sm rounded-full"
                 style={{ background: "#D4941A", color: "#000" }}
               >
-                Shop Drop 1
+                Join UDS
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                href="/about"
-                data-testid="link-about"
-                className="inline-flex items-center gap-3 font-display font-bold uppercase tracking-widest px-8 py-4 text-sm border border-white/20 text-white hover:border-white/50 transition-colors"
+                href="/product/uds-signature-hoodie"
+                data-testid="link-get-hoodie"
+                className="inline-flex items-center gap-2 font-display font-bold uppercase tracking-widest px-7 py-3.5 text-sm border border-white/20 text-white hover:border-white/50 transition-colors rounded-full"
               >
-                The Society
+                <Code2 className="w-4 h-4" />
+                Get the Hoodie
               </Link>
             </div>
-
           </motion.div>
 
-          {/* right image */}
+          {/* ── RIGHT — hoodie card ── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-            className="relative"
+            className="relative flex justify-center"
           >
-            {/* decorative corner accents */}
-            <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2" style={{ borderColor: "#D4941A" }} />
-            <div className="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2" style={{ borderColor: "#1E3A78" }} />
-
-            <motion.div
-              className="relative overflow-hidden"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.5 }}
-            >
+            <div className="relative bg-white/95 rounded-2xl overflow-hidden shadow-2xl w-full max-w-md">
+              {/* front hoodie */}
               <img
                 src="/uds-hoodie.jpeg"
-                alt="UDS Signature Hoodie — Front"
-                className="w-full h-auto object-cover object-top"
-                style={{ maxHeight: "70vh", objectFit: "cover" }}
+                alt="UDS Hoodie — Front"
+                className="w-full object-cover object-top"
+                style={{ height: "280px" }}
               />
-              {/* overlay tag */}
-              <div className="absolute top-5 right-5 bg-black/80 backdrop-blur-sm border border-white/10 px-4 py-2">
-                <p className="font-mono text-xs text-white/60 uppercase tracking-widest">Drop 01</p>
-                <p className="font-display font-bold text-white text-sm">From R330</p>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+              {/* divider */}
+              <div className="h-px bg-black/8" />
+              {/* back hoodie */}
+              <img
+                src="/uds-hoodie.jpeg"
+                alt="UDS Hoodie — Back"
+                className="w-full object-cover object-bottom"
+                style={{ height: "280px" }}
+              />
 
+              {/* FROM R330 badge */}
+              <div
+                className="absolute bottom-5 right-5 w-16 h-16 rounded-full flex flex-col items-center justify-center shadow-lg"
+                style={{ background: "#D4941A" }}
+              >
+                <span className="font-mono text-[8px] font-bold text-black uppercase tracking-wider leading-none">FROM</span>
+                <span className="font-display font-black text-base text-black leading-none">R330</span>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
       </section>
 
       {/* ── FEATURES STRIP ── */}
