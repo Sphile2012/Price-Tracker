@@ -40,15 +40,14 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="relative"
           >
-            <div className="aspect-[4/5] relative bg-secondary/30 w-full overflow-hidden flex items-center justify-center">
+            <div className="aspect-[4/5] relative w-full overflow-hidden border border-border">
               <motion.img 
                 src="/uds-hoodie.jpeg" 
                 alt="UDS Signature Hoodie" 
-                className="w-[120%] h-auto object-cover transform rotate-2 mix-blend-lighten opacity-80"
-                whileHover={{ scale: 1.05, rotate: 0 }}
-                transition={{ duration: 0.4 }}
+                className="w-full h-full object-cover object-top"
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.5 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent to-background/50 mix-blend-multiply pointer-events-none" />
             </div>
           </motion.div>
         </div>
