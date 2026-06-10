@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { Link, useLocation } from "wouter";
-import { ArrowLeft, Banknote } from "lucide-react";
+import { ArrowLeft, Banknote, Home, MapPin } from "lucide-react";
 import { BANK_DETAILS } from "@/config/bank";
 
 const INPUT = "bg-background border border-border px-4 py-3 font-mono text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-uds-gold transition-colors w-full";
@@ -18,20 +18,29 @@ function generateRef() {
   return `UDS-${date}-${rand}`;
 }
 
+type DeliveryMethod = "home" | "paxi";
+
 export default function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
   const [, navigate] = useLocation();
+  const [delivery, setDelivery] = useState<DeliveryMethod>("home");
 
   const [form, setForm] = useState({
     name_first: "",
     name_last: "",
     email_address: "",
     cell_number: "",
+    // home delivery
     street: "",
     suburb: "",
     city: "",
     province: "",
     postal_code: "",
+    // paxi
+    paxi_store: "",
+    paxi_town: "",
+    paxi_province: "",
+    paxi_code: "",
   });
 
   if (items.length === 0) {
@@ -50,12 +59,17 @@ export default function Checkout() {
     e.preventDefault();
     const ref = generateRef();
 
+    const deliveryInfo = delivery === "home"
+      ? `Home delivery: ${form.street}, ${form.suburb}, ${form.city}, ${form.province}, ${form.postal_code}`
+      : `Paxi/Pep pickup: ${form.paxi_store}${form.paxi_code ? ` (Code: ${form.paxi_code})` : ""}, ${form.paxi_town}, ${form.paxi_province}`;
+
     localStorage.setItem("uds-last-order", JSON.stringify({
       ref,
       customer: `${form.name_first} ${form.name_last}`,
       email: form.email_address,
       cell: form.cell_number,
-      address: `${form.street}, ${form.suburb}, ${form.city}, ${form.province}, ${form.postal_code}`,
+      deliveryMethod: delivery,
+      deliveryInfo,
       items: items.map((i) => ({ name: i.name, size: i.size, qty: i.quantity, price: i.price })),
       total: totalPrice,
     }));
@@ -110,39 +124,118 @@ export default function Checkout() {
                 </div>
               </div>
 
-              {/* shipping address */}
+              {/* delivery method toggle */}
               <div className="border border-border p-8 bg-secondary/10">
                 <h2 className="font-display text-xl font-bold uppercase tracking-wide mb-6 border-b border-border pb-4">
-                  Delivery Address
+                  Delivery Method
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="sm:col-span-2">
-                    <label className={LABEL}>Street Address *</label>
-                    <input type="text" required value={form.street} onChange={set("street")} placeholder="12 Mandela Street, Apt 3" className={INPUT} />
-                  </div>
-                  <div>
-                    <label className={LABEL}>Suburb *</label>
-                    <input type="text" required value={form.suburb} onChange={set("suburb")} placeholder="Sunnyside" className={INPUT} />
-                  </div>
-                  <div>
-                    <label className={LABEL}>City *</label>
-                    <input type="text" required value={form.city} onChange={set("city")} placeholder="Pretoria" className={INPUT} />
-                  </div>
-                  <div>
-                    <label className={LABEL}>Province *</label>
-                    <select required value={form.province} onChange={set("province")} className={INPUT + " appearance-none cursor-pointer"}>
-                      <option value="" disabled>Select province…</option>
-                      {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={LABEL}>Postal Code *</label>
-                    <input type="text" required value={form.postal_code} onChange={set("postal_code")} placeholder="0002" maxLength={4} className={INPUT} />
-                  </div>
+
+                <div className="grid grid-cols-2 gap-4 mb-8">
+                  {/* Home Delivery */}
+                  <button
+                    type="button"
+                    onClick={() => setDelivery("home")}
+                    className={`flex flex-col items-center gap-3 p-5 border-2 transition-all ${
+                      delivery === "home"
+                        ? "border-uds-gold bg-uds-gold/5"
+                        : "border-border hover:border-white/30"
+                    }`}
+                  >
+                    <Home className="w-6 h-6" style={{ color: delivery === "home" ? "#D4941A" : undefined }} />
+                    <div className="text-center">
+                      <p className="font-display font-bold text-sm uppercase tracking-wide">Home Delivery</p>
+                      <p className="font-mono text-xs text-white/40 mt-1">Courier to your door</p>
+                    </div>
+                    {delivery === "home" && (
+                      <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5" style={{ background: "#D4941A", color: "#000" }}>Selected</span>
+                    )}
+                  </button>
+
+                  {/* Paxi / Pep */}
+                  <button
+                    type="button"
+                    onClick={() => setDelivery("paxi")}
+                    className={`flex flex-col items-center gap-3 p-5 border-2 transition-all ${
+                      delivery === "paxi"
+                        ? "border-uds-gold bg-uds-gold/5"
+                        : "border-border hover:border-white/30"
+                    }`}
+                  >
+                    <MapPin className="w-6 h-6" style={{ color: delivery === "paxi" ? "#D4941A" : undefined }} />
+                    <div className="text-center">
+                      <p className="font-display font-bold text-sm uppercase tracking-wide">Paxi / Pep</p>
+                      <p className="font-mono text-xs text-white/40 mt-1">Collect at nearest Pep store</p>
+                    </div>
+                    {delivery === "paxi" && (
+                      <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5" style={{ background: "#D4941A", color: "#000" }}>Selected</span>
+                    )}
+                  </button>
                 </div>
+
+                {/* Home delivery fields */}
+                {delivery === "home" && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="sm:col-span-2">
+                      <label className={LABEL}>Street Address *</label>
+                      <input type="text" required value={form.street} onChange={set("street")} placeholder="12 Mandela Street, Apt 3" className={INPUT} />
+                    </div>
+                    <div>
+                      <label className={LABEL}>Suburb *</label>
+                      <input type="text" required value={form.suburb} onChange={set("suburb")} placeholder="Sunnyside" className={INPUT} />
+                    </div>
+                    <div>
+                      <label className={LABEL}>City *</label>
+                      <input type="text" required value={form.city} onChange={set("city")} placeholder="Pretoria" className={INPUT} />
+                    </div>
+                    <div>
+                      <label className={LABEL}>Province *</label>
+                      <select required value={form.province} onChange={set("province")} className={INPUT + " appearance-none cursor-pointer"}>
+                        <option value="" disabled>Select province…</option>
+                        {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={LABEL}>Postal Code *</label>
+                      <input type="text" required value={form.postal_code} onChange={set("postal_code")} placeholder="0002" maxLength={4} className={INPUT} />
+                    </div>
+                  </div>
+                )}
+
+                {/* Paxi / Pep fields */}
+                {delivery === "paxi" && (
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-3 bg-[#D4941A]/10 border border-[#D4941A]/30 px-4 py-3">
+                      <MapPin className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D4941A" }} />
+                      <p className="font-mono text-xs text-white/60 leading-relaxed">
+                        Enter your nearest <span className="text-white font-bold">Pep store</span> details. We'll send your parcel via Paxi and notify you via SMS when it's ready for collection.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                      <div className="sm:col-span-2">
+                        <label className={LABEL}>Nearest Pep Store Name *</label>
+                        <input type="text" required value={form.paxi_store} onChange={set("paxi_store")} placeholder="e.g. Pep Sunnyside or Pep Mall of Africa" className={INPUT} />
+                      </div>
+                      <div>
+                        <label className={LABEL}>Town / City *</label>
+                        <input type="text" required value={form.paxi_town} onChange={set("paxi_town")} placeholder="Pretoria" className={INPUT} />
+                      </div>
+                      <div>
+                        <label className={LABEL}>Province *</label>
+                        <select required value={form.paxi_province} onChange={set("paxi_province")} className={INPUT + " appearance-none cursor-pointer"}>
+                          <option value="" disabled>Select province…</option>
+                          {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+                        </select>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className={LABEL}>Paxi Point Code <span className="text-white/30 normal-case tracking-normal">(optional — find yours at paxi.co.za)</span></label>
+                        <input type="text" value={form.paxi_code} onChange={set("paxi_code")} placeholder="e.g. PX12345" className={INPUT} />
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* payment info */}
+              {/* payment */}
               <div className="border border-border p-8 bg-secondary/10">
                 <h2 className="font-display text-xl font-bold uppercase tracking-wide mb-4 border-b border-border pb-4">
                   Payment — Direct Deposit / EFT
@@ -196,18 +289,27 @@ export default function Checkout() {
                   ))}
                 </div>
 
-                <div className="space-y-3 font-mono text-sm border-t border-border pt-4 mb-6">
+                <div className="space-y-3 font-mono text-sm border-t border-border pt-4 mb-2">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Subtotal</span>
                     <span>R{totalPrice.toFixed(2)}</span>
                   </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Delivery</span>
+                    <span className="flex items-center gap-1.5">
+                      {delivery === "paxi"
+                        ? <><MapPin className="w-3 h-3" style={{ color: "#D4941A" }} /><span className="text-xs">Paxi / Pep</span></>
+                        : <><Home className="w-3 h-3" style={{ color: "#D4941A" }} /><span className="text-xs">Home</span></>
+                      }
+                    </span>
+                  </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Shipping</span>
+                    <span className="text-muted-foreground">Shipping cost</span>
                     <span className="text-white/50 text-xs">TBD</span>
                   </div>
                 </div>
 
-                <div className="flex justify-between font-mono font-bold text-lg mb-8 border-t border-border pt-4">
+                <div className="flex justify-between font-mono font-bold text-lg mb-8 border-t border-border pt-4 mt-4">
                   <span>Total</span>
                   <span style={{ color: "#D4941A" }}>R{totalPrice.toFixed(2)}</span>
                 </div>
