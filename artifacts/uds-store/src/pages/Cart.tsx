@@ -2,14 +2,9 @@ import { useCart } from "@/hooks/use-cart";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { toast } from "sonner";
 
 export default function Cart() {
   const { items, updateQuantity, removeItem, totalPrice } = useCart();
-
-  const handleCheckout = () => {
-    toast.error("Checkout not implemented in this static demo");
-  };
 
   if (items.length === 0) {
     return (
@@ -101,12 +96,13 @@ export default function Cart() {
                 <span className="text-uds-gold">R{totalPrice.toFixed(2)}</span>
               </div>
               
-              <button 
-                onClick={handleCheckout}
-                className="w-full bg-white text-black font-display uppercase tracking-widest font-bold py-4 hover:bg-uds-red hover:text-white transition-colors"
+              <Link
+                href="/checkout"
+                className="block w-full text-center font-display uppercase tracking-widest font-bold py-4 text-black transition-colors"
+                style={{ background: "#D4941A" }}
               >
-                Checkout
-              </button>
+                Proceed to Checkout →
+              </Link>
             </div>
           </div>
         </div>
