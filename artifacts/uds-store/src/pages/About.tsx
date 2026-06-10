@@ -15,7 +15,7 @@ export default function About() {
             className="max-w-3xl"
           >
             <div className="mb-6">
-              <UDSLogo className="text-[6rem] md:text-[9rem] leading-none" />
+              <UDSLogo size="xl" showIcon />
             </div>
             <h1 className="font-display text-xl md:text-2xl font-bold uppercase tracking-[0.3em] mb-8 text-muted-foreground">Developer Society</h1>
             <p className="font-mono text-xl text-muted-foreground leading-relaxed">

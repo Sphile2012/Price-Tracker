@@ -18,8 +18,8 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="mb-4">
-              <UDSLogo className="text-5xl md:text-7xl lg:text-8xl leading-none" />
+            <div className="mb-6">
+              <UDSLogo size="lg" showIcon />
             </div>
             <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tighter leading-none mb-6">
               Wear Your Code

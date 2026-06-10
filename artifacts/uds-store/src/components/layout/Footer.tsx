@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { UDSLogo } from "@/components/UDSLogo";
 
 export function Footer() {
   return (
@@ -6,10 +7,8 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2">
-            <Link href="/" className="font-display font-bold text-2xl tracking-tighter uppercase inline-block mb-4">
-              <span className="text-white">UDS</span>
-              <span className="text-uds-red">.</span>
-              <span className="text-uds-blue">DEV</span>
+            <Link href="/" className="inline-block mb-4">
+              <UDSLogo size="sm" showIcon />
             </Link>
             <p className="text-muted-foreground font-mono text-sm max-w-md">
               Unisa Development Society. The official coding and tech culture collective at the University of South Africa.
