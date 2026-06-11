@@ -1,0 +1,38 @@
+# Contributing to UDS Website
+
+Welcome, and thank you for volunteering your time to the society! This guide keeps our ±10 person volunteer team shipping cleanly. Read the [docs](./docs/README.md) for conventions and scope first.
+
+## Workflow
+
+1. **Pick an issue.** Every change maps to a GitHub issue with acceptance criteria. No issue? Raise one first.
+2. **Branch** off `develop`: `feat/<issue-number>-short-desc` (or `fix/`, `chore/`, `docs/`).
+3. **Build** to the issue's acceptance criteria, and only that. No scope creep, and don't build ahead of what the issue asks.
+4. **Commit** using conventional commits: `feat: add membership form validation`. Small and focused.
+5. **Open a PR** into `develop` using the template. Link the issue (`Closes #12`).
+6. **Review:** team members are welcome to review each other's PRs, and a final sign-off is required before merge. Once signed off, the PR is **squash-merged** and your branch is auto-deleted. (The review process, including who gives final sign-off, is still being decided. Once CI is set up, lint + build must also pass.)
+
+## Branching model (weekly release train)
+
+[GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow) with a weekly release train:
+
+- **`main`** is production. It only ever changes via the weekly train PR, so nobody commits to it directly.
+- **`develop`** is the integration branch (the train). Every feature branch targets it, which keeps day-to-day work off `main`.
+- **Feature branches** are short-lived, cut from `develop`, and squash-merged back into `develop` (one issue, one branch, one commit).
+- **The train departs weekly:** a lead opens a PR from `develop` into `main`, the team gives it a final look, it merges, and the release is tagged. Production deploys from `main`.
+- **Hotfixes** branch from `main`, PR straight back into `main`, then `main` is merged back into `develop` so the train stays in sync.
+
+## Branch protection
+
+Both `main` and `develop` require a reviewed PR with at least one approving sign-off, no direct pushes. `main` additionally blocks force-pushes and deletion. (Who gives final sign-off is still being decided; required status checks will be added once CI is set up.)
+
+## Definition of Done
+
+- [ ] Meets the issue's acceptance criteria
+- [ ] Matches conventions in [docs/](./docs/README.md) (DB types, money snapshots, naming)
+- [ ] Responsive + works on mobile (frontend)
+- [ ] No secrets committed; `.env.example` updated if config added
+- [ ] Reviewed, with final sign-off (and green CI, once CI is set up)
+
+## Questions
+
+Ask in the team channel or tag a co-lead (Brian / Michael) on the PR.
