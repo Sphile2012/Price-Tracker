@@ -140,8 +140,8 @@ export default function Join() {
 
             <button
               type="submit"
-              className="w-full font-display uppercase tracking-widest font-bold py-4 text-black transition-opacity hover:opacity-90"
-              style={{ background: "#D4941A" }}
+              className="w-full font-display uppercase tracking-widest font-bold py-4 text-white transition-opacity hover:opacity-90"
+              style={{ background: "#2563eb" }}
             >
               Submit Application →
             </button>

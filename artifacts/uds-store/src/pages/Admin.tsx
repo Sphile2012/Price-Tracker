@@ -1,6 +1,22 @@
 import { useState, useEffect } from "react";
 import { ADMIN_PASSWORD } from "@/config/admin";
-import { Eye, EyeOff, ShoppingBag, Users, TrendingUp, Clock, Truck, CheckCircle, Trash2, Home, MapPin, ChevronDown, ChevronUp } from "lucide-react";
+import { Eye, EyeOff, ShoppingBag, Users, TrendingUp, Clock, Trash2, Home, MapPin, ChevronDown, ChevronUp, Download } from "lucide-react";
+
+function toCSV(headers: string[], rows: (string | number)[][]): string {
+  const escape = (v: string | number) => {
+    const s = String(v ?? "").replace(/"/g, '""');
+    return /[",\n\r]/.test(s) ? `"${s}"` : s;
+  };
+  return [headers, ...rows].map((r) => r.map(escape).join(",")).join("\n");
+}
+
+function downloadCSV(filename: string, csv: string) {
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
 
 interface OrderItem { name: string; size: string; qty: number; price: number; }
 interface Order {
@@ -68,6 +84,31 @@ export default function Admin() {
     localStorage.setItem("uds-join-submissions", JSON.stringify(updated));
   };
 
+  const exportOrders = () => {
+    const headers = ["Order Ref", "Date", "Customer", "Email", "Cell", "Delivery", "Delivery Info", "Items", "Total", "Status"];
+    const rows = orders.map((o) => [
+      o.ref,
+      new Date(o.placedAt).toLocaleDateString("en-ZA"),
+      o.customer, o.email, o.cell,
+      o.deliveryMethod === "paxi" ? "Paxi" : "Home Delivery",
+      o.deliveryInfo,
+      o.items.map((i) => `${i.name} ${i.size} x${i.qty}`).join("; "),
+      o.total,
+      o.status,
+    ]);
+    downloadCSV(`uds-orders-${new Date().toISOString().slice(0,10)}.csv`, toCSV(headers, rows));
+  };
+
+  const exportMembers = () => {
+    const headers = ["Full Name", "Student Number", "Email", "Cell", "Degree", "Year of Study", "How They Heard", "Submitted"];
+    const rows = members.map((m) => [
+      m.full_name, m.student_number, m.email, m.cell || "",
+      m.degree, m.year, m.how || "",
+      new Date(m.submittedAt).toLocaleDateString("en-ZA"),
+    ]);
+    downloadCSV(`uds-members-${new Date().toISOString().slice(0,10)}.csv`, toCSV(headers, rows));
+  };
+
   if (!authed) {
     return (
       <div className="flex-1 flex items-center justify-center min-h-[80vh] px-4">
@@ -84,14 +125,14 @@ export default function Admin() {
                 onChange={(e) => setPw(e.target.value)}
                 placeholder="Password"
                 autoFocus
-                className={`w-full bg-background border px-4 py-3 font-mono text-sm text-white placeholder:text-white/20 focus:outline-none pr-12 transition-colors ${pwError ? "border-red-500" : "border-border focus:border-uds-gold"}`}
+                className={`w-full bg-background border px-4 py-3 font-mono text-sm text-white placeholder:text-white/20 focus:outline-none pr-12 transition-colors ${pwError ? "border-red-500" : "border-border focus:border-uds-blue"}`}
               />
               <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors">
                 {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
             {pwError && <p className="font-mono text-xs text-red-400 uppercase tracking-widest">Incorrect password</p>}
-            <button type="submit" className="w-full font-display uppercase tracking-widest font-bold py-3 text-black" style={{ background: "#D4941A" }}>
+            <button type="submit" className="w-full font-display uppercase tracking-widest font-bold py-3 text-white" style={{ background: "#2563eb" }}>
               Enter
             </button>
           </form>
@@ -141,19 +182,29 @@ export default function Admin() {
         </div>
 
         {/* tabs */}
-        <div className="flex gap-0 border-b border-border mb-8">
-          {(["orders", "members"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`font-display uppercase tracking-widest text-sm px-6 py-3 border-b-2 transition-colors ${
-                tab === t ? "border-uds-gold text-white" : "border-transparent text-white/40 hover:text-white/70"
-              }`}
-              style={tab === t ? { borderColor: "#D4941A" } : {}}
-            >
-              {t === "orders" ? `Orders (${orders.length})` : `Members (${members.length})`}
-            </button>
-          ))}
+        <div className="flex items-center justify-between border-b border-border mb-8">
+          <div className="flex gap-0">
+            {(["orders", "members"] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`font-display uppercase tracking-widest text-sm px-6 py-3 border-b-2 transition-colors ${
+                  tab === t ? "border-uds-blue text-white" : "border-transparent text-white/40 hover:text-white/70"
+                }`}
+                style={tab === t ? { borderColor: "#2563eb" } : {}}
+              >
+                {t === "orders" ? `Orders (${orders.length})` : `Members (${members.length})`}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={tab === "orders" ? exportOrders : exportMembers}
+            disabled={tab === "orders" ? orders.length === 0 : members.length === 0}
+            className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-4 py-2 border border-border text-white/50 hover:text-white hover:border-white/30 disabled:opacity-25 disabled:cursor-not-allowed transition-colors mb-0.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Export CSV
+          </button>
         </div>
 
         {/* ── ORDERS ── */}

@@ -86,9 +86,9 @@
   --input: 0 0% 12%;
   --ring: 0 0% 83.1%;
 
-  --uds-red: 0 79% 55%; /* #E63030 */
-  --uds-blue: 218 74% 46%; /* #1E5FCC */
-  --uds-gold: 43 96% 58%; /* #f5a623 */
+  --uds-red: 0 72% 51%;   /* #dc2626 — accent */
+  --uds-blue: 219 79% 53%; /* #2563eb — dominant */
+  --uds-gold: 22 89% 49%;  /* #ea580c — supporting accent */
 
   --radius: 0rem;
 }

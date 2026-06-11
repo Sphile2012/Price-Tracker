@@ -114,7 +114,7 @@ export default function OrderSuccess() {
         </p>
 
         <div className="flex justify-center">
-          <Link href="/" className="font-display font-bold uppercase tracking-widest px-8 py-4 text-sm text-black" style={{ background: "#D4941A" }}>
+          <Link href="/" className="font-display font-bold uppercase tracking-widest px-8 py-4 text-sm text-white hover:opacity-90 transition-opacity" style={{ background: "#2563eb" }}>
             Back to Home
           </Link>
         </div>

@@ -98,8 +98,8 @@ export default function Cart() {
               
               <Link
                 href="/checkout"
-                className="block w-full text-center font-display uppercase tracking-widest font-bold py-4 text-black transition-colors"
-                style={{ background: "#D4941A" }}
+                className="block w-full text-center font-display uppercase tracking-widest font-bold py-4 text-white transition-opacity hover:opacity-90"
+                style={{ background: "#2563eb" }}
               >
                 Proceed to Checkout →
               </Link>
