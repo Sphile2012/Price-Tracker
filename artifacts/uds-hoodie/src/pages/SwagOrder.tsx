@@ -8,8 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 
-const MEMBER_PRICE = 330;
-const NON_MEMBER_PRICE = 360;
+const BASE_PRICE = 330;
 const XL_SURCHARGE = 20;
 const XL_SIZES = ["XL", "2XL", "3XL"];
 
@@ -24,7 +23,6 @@ const sizeGuide = [
 ];
 
 const formSchema = z.object({
-  isMember:     z.enum(["yes", "no"]),
   firstName:    z.string().min(1, "Required"),
   surname:      z.string().min(1, "Required"),
   phone:        z.string().min(10, "Enter a valid phone number"),
@@ -50,23 +48,21 @@ export default function SwagOrder() {
   const navigate = useNavigate();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { isMember: "no", firstName: "", surname: "", phone: "", email: "", size: "", quantity: 1, paxiCode: "", notes: "" },
+    defaultValues: { firstName: "", surname: "", phone: "", email: "", size: "", quantity: 1, paxiCode: "", notes: "" },
   });
 
-  const isMember = useWatch({ control: form.control, name: "isMember" });
   const size     = useWatch({ control: form.control, name: "size" });
   const quantity = useWatch({ control: form.control, name: "quantity" });
 
-  const basePrice  = isMember === "yes" ? MEMBER_PRICE : NON_MEMBER_PRICE;
   const surchargePer = XL_SIZES.includes(size) ? XL_SURCHARGE : 0;
-  const unitPrice  = basePrice + surchargePer;
+  const unitPrice  = BASE_PRICE + surchargePer;
   const total      = unitPrice * (quantity || 1);
 
   const inc = () => form.setValue("quantity", (form.getValues("quantity") || 1) + 1);
   const dec = () => { const c = form.getValues("quantity"); if (c > 1) form.setValue("quantity", c - 1); };
 
   const onSubmit = (data: FormValues) => {
-    const orderData = { ...data, unitPrice, total, basePrice, surchargePer };
+    const orderData = { ...data, unitPrice, total, basePrice: BASE_PRICE, surchargePer };
     localStorage.setItem("uds_order", JSON.stringify(orderData));
     navigate("/swag/delivery");
   };
@@ -111,38 +107,6 @@ export default function SwagOrder() {
             <div className="p-6 sm:p-10">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-
-                  {/* Membership status */}
-                  <div className="space-y-4">
-                    <SectionHeading>Membership Status</SectionHeading>
-                    <div className="rounded-xl border border-[#f5a623]/20 bg-[#f5a623]/5 p-4">
-                      <p className="text-sm text-white/60 mb-3">
-                        UDS members get a discounted price. Not a member yet?{" "}
-                        <Link to="/join" className="text-[#f5a623] underline underline-offset-2">Apply here</Link>.
-                      </p>
-                      <FormField control={form.control} name="isMember" render={({ field }) => (
-                        <div className="flex gap-3">
-                          {[
-                            { value: "yes", label: `Member — R${MEMBER_PRICE}` },
-                            { value: "no",  label: `Non-member — R${NON_MEMBER_PRICE}` },
-                          ].map(({ value, label }) => (
-                            <button
-                              key={value}
-                              type="button"
-                              onClick={() => field.onChange(value)}
-                              className={`flex-1 rounded-xl border py-3 px-4 text-sm font-bold transition-all ${
-                                field.value === value
-                                  ? "border-[#f5a623] bg-[#f5a623]/15 text-[#f5a623]"
-                                  : "border-white/10 bg-white/5 text-white/50 hover:border-white/20"
-                              }`}
-                            >
-                              {label}
-                            </button>
-                          ))}
-                        </div>
-                      )} />
-                    </div>
-                  </div>
 
                   {/* Personal details */}
                   <div className="space-y-5">
@@ -296,14 +260,8 @@ export default function SwagOrder() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between text-white/70">
                     <span>UDS Developer Hoodie</span>
-                    <span>R{basePrice}</span>
+                    <span>R{BASE_PRICE}</span>
                   </div>
-                  {isMember === "yes" && (
-                    <div className="flex justify-between text-white/40 text-xs">
-                      <span>Member discount</span>
-                      <span className="text-green-400">−R{NON_MEMBER_PRICE - MEMBER_PRICE}</span>
-                    </div>
-                  )}
                   {surchargePer > 0 && (
                     <div className="flex justify-between text-white/40 text-xs">
                       <span>XL size surcharge</span>

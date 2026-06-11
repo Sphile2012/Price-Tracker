@@ -28,14 +28,8 @@ export default function Swag() {
         {/* Pricing note */}
         <div className="mb-10 flex items-center justify-center gap-3 flex-wrap">
           <div className="rounded-full border border-[#f5a623]/30 bg-[#f5a623]/10 px-5 py-2 text-sm font-bold text-[#f5a623]">
-            Members: R330
+            R330 · XL/XXL +R20
           </div>
-          <div className="rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-white/60">
-            Non-members: R360
-          </div>
-          <Link to="/join" className="text-xs text-[#f5a623] underline underline-offset-2 hover:no-underline">
-            Become a member →
-          </Link>
         </div>
 
         {/* Product grid — single product for Phase 1 */}
