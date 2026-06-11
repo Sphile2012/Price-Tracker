@@ -14,44 +14,7 @@ export default function Committee() {
       </div>
 
       <main className="relative container mx-auto px-4 py-14 md:py-24">
-        <div className="mb-16 text-center">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#f5a623]/30 bg-gradient-to-r from-[#f5a623]/10 to-transparent px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#f5a623] mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623] animate-pulse" />
-            2026 Committee
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
-            Meet the <span className="text-[#f5a623]">Team</span>
-          </h1>
-          <p className="text-white/50 text-lg max-w-xl mx-auto">
-            The students behind UDS — building community, running events, and keeping the society alive.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {committee.map((member) => (
-            <div
-              key={member.name}
-              className="group rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#f5a623]/30 hover:bg-white/8 transition-all duration-300"
-            >
-              <div className="flex items-center gap-4 mb-4">
-                <div
-                  className="h-14 w-14 rounded-full flex items-center justify-center text-white font-black text-lg flex-shrink-0"
-                  style={{ backgroundColor: `${member.color}22`, border: `2px solid ${member.color}55` }}
-                >
-                  <span style={{ color: member.color }}>{member.initials}</span>
-                </div>
-                <div>
-                  <p className="font-bold text-white">{member.name}</p>
-                  <p className="text-[#f5a623] text-sm font-semibold">{member.role}</p>
-                </div>
-              </div>
-              <p className="text-white/40 text-xs font-mono uppercase tracking-wider mb-3">{member.study}</p>
-              <p className="text-white/60 text-sm leading-relaxed">{member.bio}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-20 rounded-2xl border border-white/10 bg-white/5 p-8 md:p-12 text-center">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 md:p-12 text-center">
           <div className="font-mono text-xs text-[#f5a623] uppercase tracking-widest mb-3">// open positions</div>
           <h2 className="text-2xl md:text-3xl font-black mb-4">Want to Join the Committee?</h2>
           <p className="text-white/50 max-w-md mx-auto mb-8">
