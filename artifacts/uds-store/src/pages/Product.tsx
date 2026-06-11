@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { ChevronLeft, BadgeCheck, UserCircle } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 
 const photos = [
   { src: "/uds-hoodie.jpeg", label: "Front", objectPosition: "top" },
@@ -13,11 +13,9 @@ export default function Product() {
   const { addItem } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>("L");
   const [activePhoto, setActivePhoto] = useState(0);
-  const [isMember, setIsMember] = useState(false);
 
   const BIG_SIZES = ["XL", "XXL"];
-  const MEMBER_PRICE = 330;
-  const NON_MEMBER_PRICE = 360;
+  const BASE_PRICE = 330;
   const BIG_SIZE_SURCHARGE = 20;
 
   const product = {
@@ -27,9 +25,8 @@ export default function Product() {
     image: "/uds-hoodie.jpeg",
   };
 
-  const basePrice = isMember ? MEMBER_PRICE : NON_MEMBER_PRICE;
   const priceForSize = (size: string) =>
-    BIG_SIZES.includes(size) ? basePrice + BIG_SIZE_SURCHARGE : basePrice;
+    BIG_SIZES.includes(size) ? BASE_PRICE + BIG_SIZE_SURCHARGE : BASE_PRICE;
   const currentPrice = priceForSize(selectedSize);
 
   const handleAddToCart = () => {
@@ -65,10 +62,16 @@ export default function Product() {
                     activePhoto === i ? "border-white" : "border-border hover:border-muted-foreground"
                   }`}
                 >
-                  <img src={photo.src} alt={`${product.name} — ${photo.label}`} className="w-full h-full object-cover" style={{ objectPosition: photo.objectPosition }} />
+                  <img
+                    src={photo.src}
+                    alt={`${product.name} — ${photo.label}`}
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: photo.objectPosition }}
+                  />
                 </button>
               ))}
             </div>
+
             <motion.div
               key={activePhoto}
               initial={{ opacity: 0 }}
@@ -96,52 +99,18 @@ export default function Product() {
             <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
               Unisa Development Society
             </p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">
+            <h1 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-2">
               {product.name}
             </h1>
 
-            {/* Member / Non-member toggle */}
-            <div className="flex gap-2 mb-4">
-              <button
-                onClick={() => setIsMember(true)}
-                className={`flex items-center gap-2 flex-1 px-4 py-3 border-2 font-mono text-sm transition-all ${
-                  isMember ? "border-uds-blue bg-uds-blue/10 text-white" : "border-border text-muted-foreground hover:border-white/30"
-                }`}
-              >
-                <BadgeCheck className="w-4 h-4 shrink-0" style={{ color: isMember ? "#2563eb" : undefined }} />
-                <span>UDS Member</span>
-              </button>
-              <button
-                onClick={() => setIsMember(false)}
-                className={`flex items-center gap-2 flex-1 px-4 py-3 border-2 font-mono text-sm transition-all ${
-                  !isMember ? "border-white/40 bg-white/5 text-white" : "border-border text-muted-foreground hover:border-white/30"
-                }`}
-              >
-                <UserCircle className="w-4 h-4 shrink-0" />
-                <span>Non-member</span>
-              </button>
-            </div>
-
-            {!isMember && (
-              <p className="font-mono text-xs text-muted-foreground mb-4">
-                Members save <span className="text-white font-bold">R30</span> — {" "}
-                <Link href="/join" className="underline hover:text-white transition-colors" style={{ color: "#2563eb" }}>
-                  Become a member →
-                </Link>
-              </p>
-            )}
-
             <div className="flex items-baseline gap-3 mb-8">
-              <p className="font-mono text-2xl" style={{ color: isMember ? "#2563eb" : undefined, opacity: 1 }}>
-                <span className="text-uds-gold">R{currentPrice.toFixed(2)}</span>
+              <p className="font-mono text-2xl text-uds-gold">
+                R{currentPrice.toFixed(2)}
               </p>
               {BIG_SIZES.includes(selectedSize)
                 ? <p className="font-mono text-sm text-muted-foreground">incl. +R20 for {selectedSize}</p>
                 : <p className="font-mono text-sm text-muted-foreground">XL/XXL +R20</p>
               }
-              {isMember && (
-                <span className="font-mono text-xs px-2 py-0.5 text-white" style={{ background: "#2563eb" }}>Member price</span>
-              )}
             </div>
 
             <div className="mb-10">
@@ -226,7 +195,9 @@ boolean limitedRun = true;`}</pre>
                       style={{ objectPosition: photo.objectPosition }}
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-background/80 py-1.5 px-2">
-                      <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{photo.label}</span>
+                      <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                        {photo.label}
+                      </span>
                     </div>
                   </button>
                 ))}
