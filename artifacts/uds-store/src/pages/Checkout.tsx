@@ -63,7 +63,7 @@ export default function Checkout() {
       ? `Home delivery: ${form.street}, ${form.suburb}, ${form.city}, ${form.province}, ${form.postal_code}`
       : `Paxi/Pep pickup: ${form.paxi_store}${form.paxi_code ? ` (Code: ${form.paxi_code})` : ""}, ${form.paxi_town}, ${form.paxi_province}`;
 
-    localStorage.setItem("uds-last-order", JSON.stringify({
+    const order = {
       ref,
       customer: `${form.name_first} ${form.name_last}`,
       email: form.email_address,
@@ -72,7 +72,14 @@ export default function Checkout() {
       deliveryInfo,
       items: items.map((i) => ({ name: i.name, size: i.size, qty: i.quantity, price: i.price })),
       total: totalPrice,
-    }));
+      placedAt: new Date().toISOString(),
+      status: "pending",
+    };
+
+    localStorage.setItem("uds-last-order", JSON.stringify(order));
+    const allOrders = JSON.parse(localStorage.getItem("uds-orders") || "[]");
+    allOrders.unshift(order);
+    localStorage.setItem("uds-orders", JSON.stringify(allOrders));
 
     clearCart();
     navigate("/order-success");

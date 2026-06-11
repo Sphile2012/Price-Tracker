@@ -13,6 +13,7 @@ import Checkout from "@/pages/Checkout";
 import OrderSuccess from "@/pages/OrderSuccess";
 import Join from "@/pages/Join";
 import About from "@/pages/About";
+import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +30,7 @@ function Router() {
           <Route path="/order-success" component={OrderSuccess} />
           <Route path="/join" component={Join} />
           <Route path="/about" component={About} />
+          <Route path="/admin" component={Admin} />
           <Route component={NotFound} />
         </Switch>
       </main>
