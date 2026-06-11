@@ -1,0 +1,60 @@
+---
+tags: [uds, architecture]
+---
+
+# Site Map
+
+> Based on the mockups' navigation plus spec requirements. Not final - ratify alongside [Feature List](feature-list.md).
+
+```mermaid
+graph TD
+    HOME["/ Home"]
+
+    HOME --> ABOUT["/about<br/>About + Exec Committee"]
+    HOME --> DIV["/divisions"]
+    HOME --> EVENTS["/events"]
+    HOME --> SWAG["/swag<br/>Merch catalogue"]
+    HOME --> JOIN["/join<br/>Membership application"]
+    HOME --> LOGIN["/login (Phase 2)"]
+
+    DIV --> DIV1["/divisions/[slug]<br/>7 division pages (Phase 3)"]
+    SWAG --> PRODUCT["/swag/[product]<br/>Order form: details, size"]
+    PRODUCT --> DELIVERY["/swag/delivery<br/>Delivery step: package size + type"]
+    DELIVERY --> CHECKOUT["/swag/checkout<br/>Payment (Phase 2)"]
+    CHECKOUT --> CONFIRM["/swag/confirmation<br/>Order ref"]
+    JOIN --> JCONFIRM["/join/confirmation"]
+
+    LOGIN --> MEMBER["/account<br/>Member dashboard (Phase 3)"]
+
+    ADMIN["/admin (Phase 2)"] --> ORDERS["/admin/orders<br/>Order log book"]
+    ADMIN --> PO["/admin/purchase-orders<br/>Supplier reports"]
+    ADMIN --> MEMBERS["/admin/members"]
+
+    style HOME fill:#2563eb,color:#fff
+    style ADMIN fill:#dc2626,color:#fff
+    style LOGIN fill:#ea580c,color:#fff
+```
+
+## Page inventory
+
+| Route | Purpose | Phase | Auth |
+|---|---|:-:|---|
+| `/` | Hero, divisions, stats, events preview, join CTA | 1 | Public |
+| `/about` | Society story, governance, exec committee | 1 | Public |
+| `/events` | Events listing (static P1, DB-driven P3) | 1 | Public |
+| `/join` | Membership application (eligibility gate + form) | 1 | Public |
+| `/swag` | Product catalogue (single hoodie P1, carousel P2) | 1 | Public |
+| `/swag/[product]` | Order form: member status, details, size, PAXI point | 1 | Public |
+| `/swag/delivery` | Separate delivery step: package size (Standard/Large) × type (S2S/S2H) | 1 | Public |
+| `/swag/checkout` | Card / instant EFT payment | 2 | Public |
+| `/login` | Member/admin sign-in (NextAuth) | 2 | Public |
+| `/admin/orders` | Order log book per product, filters, export | 2 | Admin (Treasury) |
+| `/admin/purchase-orders` | Supplier PO reports by item/size | 2 | Admin (Treasury) |
+| `/admin/members` | Membership applications review | 2 | Admin |
+| `/divisions/[slug]` | 7 division detail pages | 3 | Public |
+| `/account` | Member profile + order history | 3 | Member |
+
+## External links
+
+- paxi.co.za - PAXI point lookup (until Open API integration in Phase 3)
+- GitHub, socials (footer)
