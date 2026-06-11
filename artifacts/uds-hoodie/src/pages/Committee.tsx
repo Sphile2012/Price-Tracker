@@ -1,56 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Link } from "react-router-dom";
 
-const committee = [
-  {
-    name: "Lethabo Mokoena",
-    role: "President",
-    study: "BSc Computer Science",
-    bio: "Passionate about open-source and building tech communities for African students.",
-    initials: "LM",
-    color: "#e8620a",
-  },
-  {
-    name: "Ayanda Dlamini",
-    role: "Vice President",
-    study: "BSc Honours IT",
-    bio: "Full-stack developer focused on mobile apps and developer advocacy.",
-    initials: "AD",
-    color: "#d42b2b",
-  },
-  {
-    name: "Sipho Nkosi",
-    role: "Technical Lead",
-    study: "BSc Computer Science",
-    bio: "Systems programmer with a love for algorithms, competitive coding, and mentoring.",
-    initials: "SN",
-    color: "#1a6fd4",
-  },
-  {
-    name: "Kefilwe Sithole",
-    role: "Events Coordinator",
-    study: "BCom Informatics",
-    bio: "Organises hackathons, industry panels, and workshops across the UNISA community.",
-    initials: "KS",
-    color: "#f5a623",
-  },
-  {
-    name: "Thandeka Zulu",
-    role: "Marketing & Design",
-    study: "BSc Multimedia",
-    bio: "UI/UX designer behind the UDS brand. Believes good design is the first line of communication.",
-    initials: "TZ",
-    color: "#e8620a",
-  },
-  {
-    name: "Ruan van der Merwe",
-    role: "Secretary & Finance",
-    study: "BSc Computer Science",
-    bio: "Keeps operations running smoothly — from meeting minutes to membership records.",
-    initials: "RV",
-    color: "#1a6fd4",
-  },
-];
+const committee: { name: string; role: string; study: string; bio: string; initials: string; color: string; }[] = [];
 
 export default function Committee() {
   return (
