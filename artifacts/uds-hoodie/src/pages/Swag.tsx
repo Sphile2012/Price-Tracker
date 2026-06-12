@@ -73,15 +73,6 @@ export default function Swag() {
             </div>
           </div>
 
-          {/* Coming soon card */}
-          <div className="hidden md:flex rounded-2xl border border-dashed border-white/10 items-center justify-center p-10 text-center">
-            <div>
-              <div className="text-4xl mb-4 opacity-30">👕</div>
-              <p className="text-white/20 font-semibold mb-1">More coming</p>
-              <p className="text-white/15 text-sm">T-shirts, caps, and more in Phase 2.</p>
-            </div>
-          </div>
-
         </div>
 
         {/* Info strip */}
