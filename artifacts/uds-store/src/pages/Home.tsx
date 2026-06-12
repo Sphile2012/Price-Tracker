@@ -1,8 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { UDSLogo } from "@/components/UDSLogo";
-import { ArrowRight, Code2, Users, Cpu, ShoppingBag } from "lucide-react";
+import { ArrowRight, Code2, Users, Cpu, ShoppingBag, Megaphone, Calendar } from "lucide-react";
+import type { Announcement } from "@/pages/Admin";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -30,6 +31,12 @@ function Section({ children, className = "" }: { children: React.ReactNode; clas
 }
 
 export default function Home() {
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+
+  useEffect(() => {
+    setAnnouncements(JSON.parse(localStorage.getItem("uds-announcements") || "[]"));
+  }, []);
+
   return (
     <div className="w-full overflow-x-hidden">
 
@@ -159,6 +166,49 @@ export default function Home() {
           </Section>
         </div>
       </section>
+
+      {/* ── ANNOUNCEMENTS ── */}
+      {announcements.length > 0 && (
+        <section className="py-20 bg-[#0a0a0a] border-t border-white/8">
+          <div className="container mx-auto px-6 lg:px-12">
+            <Section>
+              <motion.div variants={fadeUp} className="flex items-center gap-3 mb-10">
+                <Megaphone className="w-5 h-5" style={{ color: "#D4941A" }} />
+                <p className="font-mono text-xs uppercase tracking-widest text-white/50">UDS Announcements</p>
+              </motion.div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {announcements.map((a) => {
+                  const typeColor = a.type === "event" ? "#D4941A" : a.type === "news" ? "#1E3A78" : "#B8232A";
+                  return (
+                    <motion.div
+                      key={a.id}
+                      variants={fadeUp}
+                      className="border border-white/10 bg-white/3 p-5 flex flex-col gap-3 hover:border-white/20 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span
+                          className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 font-bold"
+                          style={{ background: typeColor, color: "#fff" }}
+                        >
+                          {a.type}
+                        </span>
+                        <span className="flex items-center gap-1.5 font-mono text-[10px] text-white/30 uppercase tracking-widest">
+                          <Calendar className="w-3 h-3" />
+                          {new Date(a.date).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" })}
+                        </span>
+                      </div>
+                      <h3 className="font-display font-bold text-white text-base leading-tight">{a.title}</h3>
+                      {a.description && (
+                        <p className="font-mono text-xs text-white/50 leading-relaxed">{a.description}</p>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </Section>
+          </div>
+        </section>
+      )}
 
       {/* ── PRODUCT SPOTLIGHT ── */}
       <section className="py-28 bg-[#0d0d0d]">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ADMIN_PASSWORD } from "@/config/admin";
-import { Eye, EyeOff, ShoppingBag, Users, TrendingUp, Clock, Trash2, Home, MapPin, ChevronDown, ChevronUp, Download } from "lucide-react";
+import { Eye, EyeOff, ShoppingBag, Users, TrendingUp, Clock, Trash2, Home, MapPin, ChevronDown, ChevronUp, Download, Megaphone, Plus, Calendar } from "lucide-react";
 
 function toCSV(headers: string[], rows: (string | number)[][]): string {
   const escape = (v: string | number) => {
@@ -28,6 +28,14 @@ interface Member {
   full_name: string; student_number: string; email: string; cell: string;
   degree: string; year: string; how: string; submittedAt: string;
 }
+export interface Announcement {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  type: "event" | "news" | "update";
+  createdAt: string;
+}
 
 const STATUS_COLORS: Record<string, string> = {
   pending:  "#D4941A",
@@ -38,21 +46,34 @@ const STATUS_COLORS: Record<string, string> = {
 
 const STATUSES = ["pending", "paid", "shipped", "complete"];
 
+const TYPE_COLORS: Record<string, string> = {
+  event:  "#D4941A",
+  news:   "#1E3A78",
+  update: "#B8232A",
+};
+
+const emptyForm = { title: "", description: "", date: "", type: "event" as Announcement["type"] };
+
 export default function Admin() {
   const [authed, setAuthed] = useState(() => sessionStorage.getItem("uds-admin") === "1");
   const [pw, setPw] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [pwError, setPwError] = useState(false);
 
-  const [tab, setTab] = useState<"orders" | "members">("orders");
+  const [tab, setTab] = useState<"orders" | "members" | "announcements">("orders");
   const [orders, setOrders] = useState<Order[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  const [form, setForm] = useState(emptyForm);
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     if (!authed) return;
     setOrders(JSON.parse(localStorage.getItem("uds-orders") || "[]"));
     setMembers(JSON.parse(localStorage.getItem("uds-join-submissions") || "[]"));
+    setAnnouncements(JSON.parse(localStorage.getItem("uds-announcements") || "[]"));
   }, [authed]);
 
   const login = (e: React.FormEvent) => {
@@ -82,6 +103,31 @@ export default function Admin() {
     const updated = members.filter((m) => !(m.email === email && m.submittedAt === submittedAt));
     setMembers(updated);
     localStorage.setItem("uds-join-submissions", JSON.stringify(updated));
+  };
+
+  const addAnnouncement = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.title.trim()) { setFormError("Title is required."); return; }
+    if (!form.date) { setFormError("Date is required."); return; }
+    setFormError("");
+    const next: Announcement = {
+      id: crypto.randomUUID(),
+      title: form.title.trim(),
+      description: form.description.trim(),
+      date: form.date,
+      type: form.type,
+      createdAt: new Date().toISOString(),
+    };
+    const updated = [next, ...announcements];
+    setAnnouncements(updated);
+    localStorage.setItem("uds-announcements", JSON.stringify(updated));
+    setForm(emptyForm);
+  };
+
+  const deleteAnnouncement = (id: string) => {
+    const updated = announcements.filter((a) => a.id !== id);
+    setAnnouncements(updated);
+    localStorage.setItem("uds-announcements", JSON.stringify(updated));
   };
 
   const exportOrders = () => {
@@ -143,7 +189,6 @@ export default function Admin() {
 
   const totalRevenue = orders.reduce((s, o) => s + o.total, 0);
   const pending = orders.filter((o) => o.status === "pending").length;
-  const shipped = orders.filter((o) => o.status === "shipped").length;
 
   return (
     <div className="w-full min-h-screen bg-background py-10">
@@ -166,10 +211,10 @@ export default function Admin() {
         {/* stat cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
           {[
-            { icon: ShoppingBag, label: "Total Orders",  value: orders.length,            color: "#D4941A" },
-            { icon: TrendingUp,  label: "Revenue (EFT)", value: `R${totalRevenue.toFixed(2)}`, color: "#1E3A78" },
-            { icon: Clock,       label: "Pending",       value: pending,                  color: "#D4941A" },
-            { icon: Users,       label: "Members",       value: members.length,           color: "#B8232A" },
+            { icon: ShoppingBag, label: "Total Orders",   value: orders.length,                color: "#D4941A" },
+            { icon: TrendingUp,  label: "Revenue (EFT)",  value: `R${totalRevenue.toFixed(2)}`, color: "#1E3A78" },
+            { icon: Clock,       label: "Pending",        value: pending,                      color: "#D4941A" },
+            { icon: Users,       label: "Members",        value: members.length,               color: "#B8232A" },
           ].map(({ icon: Icon, label, value, color }) => (
             <div key={label} className="border border-border bg-secondary/10 p-5">
               <div className="flex items-center justify-between mb-3">
@@ -184,7 +229,7 @@ export default function Admin() {
         {/* tabs */}
         <div className="flex items-center justify-between border-b border-border mb-8">
           <div className="flex gap-0">
-            {(["orders", "members"] as const).map((t) => (
+            {(["orders", "members", "announcements"] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
@@ -193,18 +238,24 @@ export default function Admin() {
                 }`}
                 style={tab === t ? { borderColor: "#2563eb" } : {}}
               >
-                {t === "orders" ? `Orders (${orders.length})` : `Members (${members.length})`}
+                {t === "orders"
+                  ? `Orders (${orders.length})`
+                  : t === "members"
+                  ? `Members (${members.length})`
+                  : `Announcements (${announcements.length})`}
               </button>
             ))}
           </div>
-          <button
-            onClick={tab === "orders" ? exportOrders : exportMembers}
-            disabled={tab === "orders" ? orders.length === 0 : members.length === 0}
-            className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-4 py-2 border border-border text-white/50 hover:text-white hover:border-white/30 disabled:opacity-25 disabled:cursor-not-allowed transition-colors mb-0.5"
-          >
-            <Download className="w-3.5 h-3.5" />
-            Export CSV
-          </button>
+          {tab !== "announcements" && (
+            <button
+              onClick={tab === "orders" ? exportOrders : exportMembers}
+              disabled={tab === "orders" ? orders.length === 0 : members.length === 0}
+              className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-4 py-2 border border-border text-white/50 hover:text-white hover:border-white/30 disabled:opacity-25 disabled:cursor-not-allowed transition-colors mb-0.5"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export CSV
+            </button>
+          )}
         </div>
 
         {/* ── ORDERS ── */}
@@ -215,7 +266,6 @@ export default function Admin() {
             )}
             {orders.map((order) => (
               <div key={order.ref} className="border border-border bg-secondary/10">
-                {/* row */}
                 <div className="flex items-center gap-4 px-5 py-4 flex-wrap">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 flex-wrap">
@@ -240,7 +290,6 @@ export default function Admin() {
                     <p className="font-mono text-[10px] text-white/30">{new Date(order.placedAt).toLocaleDateString("en-ZA")}</p>
                   </div>
 
-                  {/* status dropdown */}
                   <select
                     value={order.status}
                     onChange={(e) => updateStatus(order.ref, e.target.value)}
@@ -261,7 +310,6 @@ export default function Admin() {
                   </button>
                 </div>
 
-                {/* expanded details */}
                 {expanded === order.ref && (
                   <div className="border-t border-border px-5 py-4 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
@@ -316,6 +364,101 @@ export default function Admin() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* ── ANNOUNCEMENTS ── */}
+        {tab === "announcements" && (
+          <div className="space-y-8">
+
+            {/* create form */}
+            <div className="border border-border bg-secondary/10 p-6">
+              <div className="flex items-center gap-2 mb-5">
+                <Plus className="w-4 h-4" style={{ color: "#D4941A" }} />
+                <p className="font-display uppercase tracking-widest text-sm font-bold text-white">New Announcement</p>
+              </div>
+              <form onSubmit={addAnnouncement} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <input
+                    type="text"
+                    placeholder="Title *"
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value })}
+                    className="md:col-span-2 bg-background border border-border px-4 py-2.5 font-mono text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/40"
+                  />
+                  <select
+                    value={form.type}
+                    onChange={(e) => setForm({ ...form, type: e.target.value as Announcement["type"] })}
+                    className="bg-background border border-border font-mono text-sm text-white px-4 py-2.5 focus:outline-none focus:border-white/40 cursor-pointer"
+                  >
+                    <option value="event">Event</option>
+                    <option value="news">News</option>
+                    <option value="update">Update</option>
+                  </select>
+                </div>
+                <textarea
+                  placeholder="Description (optional)"
+                  value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  rows={3}
+                  className="w-full bg-background border border-border px-4 py-2.5 font-mono text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/40 resize-none"
+                />
+                <div className="flex items-center gap-4 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-white/30" />
+                    <input
+                      type="date"
+                      value={form.date}
+                      onChange={(e) => setForm({ ...form, date: e.target.value })}
+                      className="bg-background border border-border px-4 py-2.5 font-mono text-sm text-white focus:outline-none focus:border-white/40"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="flex items-center gap-2 font-display uppercase tracking-widest text-sm font-bold px-6 py-2.5 text-black"
+                    style={{ background: "#D4941A" }}
+                  >
+                    <Megaphone className="w-4 h-4" />
+                    Post Announcement
+                  </button>
+                </div>
+                {formError && <p className="font-mono text-xs text-red-400 uppercase tracking-widest">{formError}</p>}
+              </form>
+            </div>
+
+            {/* list */}
+            {announcements.length === 0 && (
+              <div className="text-center py-16 font-mono text-white/30 text-sm">No announcements yet. Create one above.</div>
+            )}
+            <div className="space-y-3">
+              {announcements.map((a) => (
+                <div key={a.id} className="border border-border bg-secondary/10 px-5 py-4 flex items-start gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 flex-wrap mb-1">
+                      <span
+                        className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 font-bold"
+                        style={{ background: TYPE_COLORS[a.type] ?? "#555", color: "#fff" }}
+                      >
+                        {a.type}
+                      </span>
+                      <span className="font-mono text-[10px] text-white/30 uppercase tracking-widest">
+                        {new Date(a.date).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" })}
+                      </span>
+                    </div>
+                    <p className="font-display font-bold text-white text-sm">{a.title}</p>
+                    {a.description && (
+                      <p className="font-mono text-xs text-white/50 mt-1 leading-relaxed">{a.description}</p>
+                    )}
+                    <p className="font-mono text-[10px] text-white/20 mt-2">
+                      Posted {new Date(a.createdAt).toLocaleDateString("en-ZA")}
+                    </p>
+                  </div>
+                  <button onClick={() => deleteAnnouncement(a.id)} className="text-white/20 hover:text-red-400 transition-colors shrink-0 mt-1">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
