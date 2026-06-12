@@ -1,80 +1,46 @@
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
+import { useState, useEffect } from "react";
+
+interface Announcement {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  type: "event" | "news" | "update";
+  createdAt: string;
+}
 
 const divisions = [
-  {
-    name: "Software Engineering",
-    desc: "Build production-grade systems, contribute to open-source, and ship real products.",
-    icon: "⚙️",
-    color: "#1a6fd4",
-  },
-  {
-    name: "Cybersecurity & Cryptography",
-    desc: "Defend the digital frontier — CTF competitions, ethical hacking, and cryptographic protocols.",
-    icon: "🔐",
-    color: "#d42b2b",
-  },
-  {
-    name: "AI / Machine Learning",
-    desc: "Design intelligent systems, work with real datasets, and explore cutting-edge ML research.",
-    icon: "🧠",
-    color: "#f5a623",
-  },
-  {
-    name: "AWS Student Builder",
-    desc: "Cloud-native engineering on AWS — deploy, scale, and architect serverless solutions.",
-    icon: "☁️",
-    color: "#e8620a",
-  },
-  {
-    name: "Data Science",
-    desc: "Turn raw data into insight — statistics, visualisation, and storytelling with data.",
-    icon: "📊",
-    color: "#1a6fd4",
-  },
-  {
-    name: "Quant Finance & Blockchain",
-    desc: "Where code meets capital — algorithmic trading, DeFi protocols, and financial modelling.",
-    icon: "₿",
-    color: "#f5a623",
-  },
-  {
-    name: "Career Development",
-    desc: "Bridge academia and industry — CVs, interviews, networking, and industry partnerships.",
-    icon: "🎯",
-    color: "#d42b2b",
-  },
+  { name: "Software Engineering",         desc: "Build production-grade systems, contribute to open-source, and ship real products.",               icon: "⚙️", color: "#1a6fd4" },
+  { name: "Cybersecurity & Cryptography", desc: "Defend the digital frontier — CTF competitions, ethical hacking, and cryptographic protocols.",    icon: "🔐", color: "#d42b2b" },
+  { name: "AI / Machine Learning",        desc: "Design intelligent systems, work with real datasets, and explore cutting-edge ML research.",        icon: "🧠", color: "#f5a623" },
+  { name: "AWS Student Builder",          desc: "Cloud-native engineering on AWS — deploy, scale, and architect serverless solutions.",              icon: "☁️", color: "#e8620a" },
+  { name: "Data Science",                 desc: "Turn raw data into insight — statistics, visualisation, and storytelling with data.",               icon: "📊", color: "#1a6fd4" },
+  { name: "Quant Finance & Blockchain",   desc: "Where code meets capital — algorithmic trading, DeFi protocols, and financial modelling.",         icon: "₿",  color: "#f5a623" },
+  { name: "Career Development",           desc: "Bridge academia and industry — CVs, interviews, networking, and industry partnerships.",           icon: "🎯", color: "#d42b2b" },
 ];
 
 const stats = [
-  { value: "200+", label: "Members", sub: "Active UNISA students" },
-  { value: "15+",  label: "Events",  sub: "Workshops, talks & hackathons" },
+  { value: "200+", label: "Members",   sub: "Active UNISA students" },
   { value: "7",    label: "Divisions", sub: "Specialised tracks" },
   { value: "3",    label: "Partners",  sub: "Industry collaborators" },
+  { value: "2026", label: "Founded",   sub: "First UNISA dev society" },
 ];
 
-const events = [
-  {
-    date: "Jul 12",
-    title: "Intro to Cloud with AWS",
-    type: "Workshop",
-    division: "AWS Student Builder",
-  },
-  {
-    date: "Jul 26",
-    title: "CTF Challenge Night",
-    type: "Competition",
-    division: "Cybersecurity",
-  },
-  {
-    date: "Aug 09",
-    title: "AI/ML Study Session",
-    type: "Study Group",
-    division: "AI / ML",
-  },
-];
+const TYPE_COLORS: Record<string, string> = {
+  event:  "#f5a623",
+  news:   "#1a6fd4",
+  update: "#d42b2b",
+};
 
 export default function Home() {
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+
+  useEffect(() => {
+    setAnnouncements(JSON.parse(localStorage.getItem("uds-announcements") || "[]"));
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white overflow-hidden">
       <Navbar />
@@ -102,15 +68,20 @@ export default function Home() {
                   <span className="text-[#d42b2b]">D</span>
                   <span className="text-[#1a6fd4]">S</span>
                 </h1>
-                <div className="mt-2 flex flex-col gap-2">
+                <div className="mt-4 flex flex-col gap-3">
                   <div className="flex items-center gap-3">
-                    <img src="/unisa-logo.png" alt="UNISA" className="h-28 w-auto object-contain drop-shadow-lg" />
-                    <div className="flex flex-col leading-tight">
-                      <span className="text-sm font-semibold uppercase tracking-widest text-white/50">University of South Africa</span>
-                      <span className="text-3xl font-black tracking-wider text-white">UNISA</span>
-                    </div>
+                    <img
+                      src="/unisa-logo.png"
+                      alt="UNISA — University of South Africa"
+                      className="h-14 w-auto object-contain bg-white rounded-lg p-1 drop-shadow-lg"
+                    />
                   </div>
-                  <span className="text-sm font-extrabold tracking-[0.25em] text-white/80 uppercase">Developer Society</span>
+                  <img
+                    src="/uds-logo.png"
+                    alt="UDS — Unisa Developer Society"
+                    className="h-12 w-auto object-contain bg-white rounded-lg p-1 self-start"
+                  />
+                  <span className="text-sm font-extrabold tracking-[0.25em] text-white/60 uppercase">Developer Society</span>
                 </div>
               </div>
 
@@ -194,6 +165,49 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── Announcements (live from admin) ── */}
+        {announcements.length > 0 && (
+          <section className="pb-24">
+            <div className="flex items-end justify-between mb-10">
+              <div>
+                <div className="font-mono text-xs font-semibold tracking-widest text-[#f5a623]/60 mb-2">// LATEST</div>
+                <h2 className="text-3xl md:text-4xl font-black tracking-tighter">
+                  Announcements <span className="text-[#f5a623]">&amp; Events</span>
+                </h2>
+              </div>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {announcements.slice(0, 6).map((a) => (
+                <div
+                  key={a.id}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#f5a623]/20 transition-all"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
+                      className="flex flex-col items-center justify-center h-12 w-12 rounded-xl border text-center shrink-0"
+                      style={{ background: `${TYPE_COLORS[a.type]}15`, borderColor: `${TYPE_COLORS[a.type]}30` }}
+                    >
+                      <span className="font-black text-xs leading-none" style={{ color: TYPE_COLORS[a.type] }}>
+                        {new Date(a.date).toLocaleString("en-ZA", { month: "short" }).toUpperCase()}
+                      </span>
+                      <span className="text-white font-black text-lg leading-none">
+                        {new Date(a.date).getDate()}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: TYPE_COLORS[a.type] }}>
+                      {a.type}
+                    </p>
+                  </div>
+                  <h3 className="font-bold text-white mb-1">{a.title}</h3>
+                  {a.description && (
+                    <p className="text-white/45 text-sm leading-relaxed mt-1">{a.description}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ── Divisions ── */}
         <section className="pb-24">
           <div className="mb-12 text-center">
@@ -246,39 +260,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Upcoming Events ── */}
-        <section className="pb-24">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <div className="font-mono text-xs font-semibold tracking-widest text-[#f5a623]/60 mb-2">// UPCOMING</div>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tighter">
-                Events <span className="text-[#f5a623]">&amp; Sessions</span>
-              </h2>
-            </div>
-            <Link to="/events" className="text-sm text-[#f5a623] hover:underline underline-offset-2">
-              View all →
-            </Link>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-3">
-            {events.map((ev) => (
-              <div key={ev.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#f5a623]/20 transition-all">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-[#f5a623]/10 border border-[#f5a623]/20 text-center">
-                    <span className="text-[#f5a623] font-black text-xs leading-none">{ev.date.split(" ")[0].toUpperCase()}</span>
-                    <span className="text-white font-black text-lg leading-none">{ev.date.split(" ")[1]}</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#f5a623] font-semibold uppercase tracking-wider">{ev.type}</p>
-                    <p className="text-white/40 text-xs">{ev.division}</p>
-                  </div>
-                </div>
-                <h3 className="font-bold text-white">{ev.title}</h3>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ── About strip ── */}
         <section className="pb-24">
           <div className="rounded-2xl border border-white/10 bg-[#111] overflow-hidden">
@@ -309,8 +290,8 @@ export default function Home() {
               <div className="bg-gradient-to-br from-[#f5a623]/5 to-[#1a6fd4]/5 p-10 md:p-14 flex flex-col justify-center gap-6 border-t md:border-t-0 md:border-l border-white/10">
                 {[
                   { label: "lim (x → ∞) f(code)", result: "= success" },
-                  { label: "∀ student ∈ UNISA", result: "→ welcome" },
-                  { label: "UDS.mission()", result: "= 'grow together'" },
+                  { label: "∀ student ∈ UNISA",   result: "→ welcome" },
+                  { label: "UDS.mission()",         result: "= 'grow together'" },
                 ].map(({ label, result }) => (
                   <div key={label} className="font-mono text-sm">
                     <span className="text-white/40">{label} </span>
@@ -328,12 +309,13 @@ export default function Home() {
       <footer className="border-t border-white/10 py-8">
         <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src="/u-icon.png" alt="UDS" className="h-7 w-7 rounded object-contain" />
+            <img src="/uds-logo.png" alt="UDS" className="h-7 w-auto object-contain bg-white rounded px-1" />
             <span className="text-white/40 text-sm">© 2026 UNISA Developer Society</span>
           </div>
           <div className="flex gap-6 text-sm text-white/30">
-            <Link to="/about" className="hover:text-white/60 transition-colors">About</Link>
-            <Link to="/faq" className="hover:text-white/60 transition-colors">FAQ</Link>
+            <Link to="/about"   className="hover:text-white/60 transition-colors">About</Link>
+            <Link to="/swag"    className="hover:text-white/60 transition-colors">Swag</Link>
+            <Link to="/faq"     className="hover:text-white/60 transition-colors">FAQ</Link>
             <Link to="/contact" className="hover:text-white/60 transition-colors">Contact</Link>
           </div>
         </div>

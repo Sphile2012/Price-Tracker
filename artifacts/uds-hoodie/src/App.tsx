@@ -5,7 +5,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
-import Events from "@/pages/Events";
 import Join from "@/pages/Join";
 import Swag from "@/pages/Swag";
 import SwagOrder from "@/pages/SwagOrder";
@@ -24,7 +23,7 @@ function App() {
           <Routes>
             <Route path="/"                    element={<Home />} />
             <Route path="/about"               element={<About />} />
-            <Route path="/events"              element={<Events />} />
+            <Route path="/events"              element={<Navigate to="/" replace />} />
             <Route path="/join"                element={<Join />} />
             <Route path="/swag"                element={<Swag />} />
             <Route path="/swag/hoodie"         element={<SwagOrder />} />
