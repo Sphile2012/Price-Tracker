@@ -61,11 +61,7 @@ export default function Home() {
 
             {/* UNISA institution line */}
             <div className="flex items-center gap-3">
-              <img src="/unisa-logo.png" alt="UNISA" className="h-8 w-auto opacity-80" />
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">University of South Africa</p>
-                <p className="font-display font-bold text-white text-sm uppercase tracking-wider">UNISA</p>
-              </div>
+              <img src="/unisa-logo.png" alt="UNISA — University of South Africa" className="h-14 w-auto bg-white rounded-lg p-1" />
             </div>
 
             {/* sub-label */}
@@ -320,7 +316,7 @@ String cut    = "Unisex oversized";`}</pre>
       <section className="py-10 bg-[#0a0a0a] border-t border-white/8">
         <div className="container mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img src="/unisa-logo.png" alt="UNISA" className="h-10 w-auto grayscale opacity-40" />
+            <img src="/unisa-logo.png" alt="UNISA — University of South Africa" className="h-12 w-auto bg-white rounded-lg p-1" />
             <div>
               <p className="font-display font-bold text-white/80 text-sm uppercase tracking-widest">University of South Africa</p>
               <p className="font-mono text-xs text-white/30 uppercase tracking-widest">Official Student Society</p>
