@@ -18,7 +18,7 @@ export function UDSLogo({ size = "md", showIcon = false, className = "" }: UDSLo
     return (
       <div className={`flex flex-col items-start ${className}`}>
         <img
-          src="/uds-logo.png"
+          src="/favicon.png"
           alt="UDS — Unisa Development Society"
           className={`${s.img} w-auto object-contain`}
         />
